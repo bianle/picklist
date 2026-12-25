@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { buildTagGroups, getItems, type TagGroup } from '../../lib/data';
+
+interface Props {
+  group: TagGroup;
+}
+
+export function getStaticPaths() {
+  return buildTagGroups(getItems()).map((group) => ({
+    params: { tag: group.slug },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+---
+
+<Base title={`#${group.tag} · Picklist`} description={`标签「${group.tag}」下的 ${group.items.length} 个条目`}>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <span>#{group.tag}</span>
+  </nav>
+
+  <section class="hero">
+    <h1>#{group.tag}</h1>
+    <p>{group.items.length} 个条目</p>
+  </section>
+
+  <div class="item-grid">
+    {group.items.map((item) => <ItemCard item={item} />)}
+  </div>
+</Base>

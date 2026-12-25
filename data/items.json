@@ -1,0 +1,1917 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "unigetui",
+      "name": "UniGetUI",
+      "desc": "winget 等的 UI 界面",
+      "tags": [
+        "软件",
+        "windows",
+        "增强"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Devolutions.UniGetUI"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "clash-verge",
+      "name": "Clash Verge",
+      "desc": "代理客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id GyDi.ClashVerge"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "powertoys",
+      "name": "PowerToys",
+      "desc": "微软效率工具集",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.PowerToys"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ditto",
+      "name": "Ditto",
+      "desc": "剪贴板管理",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Ditto.Ditto"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ortu",
+      "name": "Ortu",
+      "desc": "剪贴板管理；目前没winget",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "nanazip",
+      "name": "NanaZip",
+      "desc": "压缩工具",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id M2Team.NanaZip"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "keepassxc",
+      "name": "KeePassXC",
+      "desc": "密码管理，需先装 VC++ 运行库",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id KeePassXCTeam.KeePassXC"
+        }
+      ],
+      "links": [
+        {
+          "label": "VC++ 运行库",
+          "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+        }
+      ],
+      "fields": {}
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "desc": "局域网文件传输",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id LocalSend.LocalSend"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "spacesniffer",
+      "name": "SpaceSniffer",
+      "desc": "磁盘空间分析",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id UderzoSoftware.SpaceSniffer"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "snipaste",
+      "name": "Snipaste",
+      "desc": "截图贴图",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id liule.Snipaste"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fastfetch",
+      "name": "Fastfetch",
+      "desc": "系统信息",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Fastfetch-cli.Fastfetch"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "btop4win",
+      "name": "btop4win",
+      "desc": "终端资源监控",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id aristocratos.btop4win"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "autohotkey",
+      "name": "AutoHotkey",
+      "desc": "自动化脚本",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id AutoHotkey.AutoHotkey"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "crystaldiskmark",
+      "name": "CrystalDiskMark",
+      "desc": "磁盘测速",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id CrystalDewWorld.CrystalDiskMark"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "desc": "文件搜索",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id voidtools.Everything"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "desc": "json解析",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id jqlang.jq"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "whois",
+      "name": "whois",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install --id Microsoft.Sysinternals.Whois"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "desc": "新版 PowerShell",
+      "tags": [
+        "软件",
+        "windows",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.PowerShell"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "starship",
+      "name": "Starship",
+      "desc": "终端提示符",
+      "tags": [
+        "软件",
+        "windows",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Starship.Starship"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "synology-drive",
+      "name": "Synology Drive",
+      "desc": "群晖同步",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Synology.DriveClient"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "xunlei",
+      "name": "迅雷",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Thunder.Thunder"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "baidu-netdisk",
+      "name": "百度网盘",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Baidu.BaiduNetdisk"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "aliyun-drive",
+      "name": "阿里云盘",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Alibaba.aDrive"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "qq",
+      "name": "QQ",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.QQ"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.WeChat"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "desc": "邮件客户端（中文）",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Mozilla.Thunderbird.zh-CN"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "vim",
+      "name": "Vim",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id vim.vim"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "vs-code",
+      "name": "VS Code",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.VisualStudioCode"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "desc": "AI 编辑器",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Anysphere.Cursor"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Obsidian.Obsidian"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "intellij-idea-ultimate",
+      "name": "IntelliJ IDEA Ultimate",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.IntelliJIDEA.Ultimate"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "clion",
+      "name": "CLion",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.CLion"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "datagrip",
+      "name": "DataGrip",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.DataGrip"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "goland",
+      "name": "GoLand",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.GoLand"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "phpstorm",
+      "name": "PhpStorm",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.PhpStorm"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "pycharm-professional",
+      "name": "PyCharm Professional",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.PyCharm.Professional"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "webstorm",
+      "name": "WebStorm",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JetBrains.WebStorm"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "weixin-devtools",
+      "name": "微信开发者工具",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.WeixinDevTools"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id ZedIndustries.Zed"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Helix.Helix"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "emacs",
+      "name": "Emacs",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id GNU.Emacs"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Neovim.Neovim"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "android-studio",
+      "name": "Android Studio",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Google.AndroidStudio"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "浏览器"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Google.Chrome"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "浏览器"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Brave.Brave"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Git.Git"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "lazygit",
+      "name": "lazygit",
+      "desc": "Git TUI",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JesseDuffield.lazygit"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "delta",
+      "name": "delta",
+      "desc": "对比工具",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id dandavison.delta"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "meld",
+      "name": "Meld",
+      "desc": "文件对比",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Meld.Meld"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fork",
+      "name": "Fork",
+      "desc": "Git 图形客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Fork.Fork"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "sourcetree",
+      "name": "Sourcetree",
+      "desc": "Git 图形客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Atlassian.Sourcetree"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id GoLang.Go"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "nvm-for-windows",
+      "name": "NVM for Windows",
+      "desc": "Node 版本管理",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id CoreyButler.NVMforWindows"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "corretto-8-jdk",
+      "name": "Corretto 8 JDK",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Amazon.Corretto.8.JDK"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "corretto-17-jdk",
+      "name": "Corretto 17 JDK",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Amazon.Corretto.17.JDK"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "rustup",
+      "name": "Rustup",
+      "desc": "Rust 工具链",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Rustlang.Rustup"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "navicat-premium",
+      "name": "Navicat Premium",
+      "desc": "数据库客户端（下载网址未备案）",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id PremiumSoft.NavicatPremium"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "another-redis-desktop-manager",
+      "name": "Another Redis Desktop Manager",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id qishibo.AnotherRedisDesktopManager"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "redisinsight",
+      "name": "RedisInsight",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id RedisInsight.RedisInsight"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "nginx",
+      "name": "nginx",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id nginxinc.nginx"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tabby",
+      "name": "Tabby",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Eugeny.Tabby"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "wezterm",
+      "name": "WezTerm",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id wez.wezterm"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Warp.Warp"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "winscp",
+      "name": "WinSCP",
+      "desc": "SFTP 客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id WinSCP.WinSCP"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "desc": "组网 VPN",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tailscale.Tailscale"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "scrcpy",
+      "name": "scrcpy",
+      "desc": "Android 投屏",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Genymobile.scrcpy"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "yaak",
+      "name": "Yaak",
+      "desc": "API 客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Yaak.app"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie",
+      "desc": "API 客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id HTTPie.HTTPie"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "desc": "API 客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Bruno.Bruno"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "docker-desktop",
+      "name": "Docker Desktop",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Docker.DockerDesktop"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "svg-explorer-extension",
+      "name": "SVG Explorer Extension",
+      "desc": "SVG 预览",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id SVGExplorerExtension.SVGExplorerExtension"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fontforge",
+      "name": "FontForge",
+      "desc": "字体编辑",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id FontForge.FontForge"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "desc": "矢量图",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Inkscape.Inkscape"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "dbx",
+      "name": "DBX",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id t8y2.DBX"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "gzip",
+      "name": "Gzip",
+      "desc": "命令行压缩",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id GnuWin32.Gzip"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Google.Antigravity"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tuckr",
+      "name": "Tuckr",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id RaphGL.Tuckr"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ab-download-manager",
+      "name": "AB Download Manager",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id amir1376.ABDownloadManager"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "rclone",
+      "name": "Rclone",
+      "desc": "云存储同步",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Rclone.Rclone"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "go-task",
+      "name": "go-task",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install Task.Task"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "just",
+      "name": "just",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Casey.Just"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "eza",
+      "name": "eza",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install eza-community.eza"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "bat",
+      "name": "bat",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install sharkdp.bat"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "filee",
+      "name": "filee",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install KnifeLemon.Filee"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "weasel",
+      "name": "小狼毫 (Weasel)",
+      "desc": "Rime 输入法",
+      "tags": [
+        "软件",
+        "windows",
+        "输入法"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Rime.Weasel"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "cherry-studio",
+      "name": "Cherry Studio",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id kangfenmao.CherryStudio"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Ollama.Ollama"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "qbittorrent-enhanced-edition",
+      "name": "qBittorrent Enhanced Edition",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "下载"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id c0re100.qBittorrent-Enhanced-Edition"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "desc": "音乐播放器",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id PeterPawlowski.foobar2000"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "foobar2000-encoder-pack",
+      "name": "foobar2000 Encoder Pack",
+      "desc": "编码器扩展",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id PeterPawlowski.foobar2000.EncoderPack"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "desc": "视频播放器",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id VideoLAN.VLC"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "potplayer",
+      "name": "PotPlayer",
+      "desc": "视频播放器",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Daum.PotPlayer"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "feishin",
+      "name": "Feishin",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id jeffvli.Feishin"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "picard",
+      "name": "Picard",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id MusicBrainz.Picard"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "mp3tag",
+      "name": "Mp3Tag",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id FlorianHeidenreich.Mp3tag"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "windhawk",
+      "name": "Windhawk",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "美化"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id RamenSoftware.Windhawk"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "图片处理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id OliverBetz.ExifTool"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "desc": "从文末散落命令导入，待整理",
+      "tags": [
+        "软件",
+        "windows",
+        "待整理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install --id BurntSushi.ripgrep.MSVC -e"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "desc": "从文末散落命令导入，待整理",
+      "tags": [
+        "软件",
+        "windows",
+        "待整理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install --id sharkdp.fd -e"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "desc": "从文末散落命令导入，待整理",
+      "tags": [
+        "软件",
+        "windows",
+        "待整理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install --id junegunn.fzf -e"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "desc": "从文末散落命令导入，待整理",
+      "tags": [
+        "软件",
+        "windows",
+        "待整理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install --id ajeetdsouza.zoxide -e"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "sumatrapdf",
+      "name": "SumatraPDF",
+      "desc": "从文末散落命令导入，待整理",
+      "tags": [
+        "软件",
+        "windows",
+        "待整理"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install SumatraPDF.SumatraPDF"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "anki",
+      "name": "Anki",
+      "desc": "",
+      "tags": [
+        "软件",
+        "windows",
+        "学习"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Anki.Anki"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    }
+  ]
+}

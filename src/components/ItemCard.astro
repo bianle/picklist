@@ -1,0 +1,104 @@
+---
+import type { Item } from '../schema';
+import { osLabels } from '../lib/labels';
+import { tagSlug } from '../lib/normalize';
+
+interface Props {
+  item: Item;
+}
+
+const { item } = Astro.props;
+
+const searchText = [
+  item.name,
+  item.desc,
+  item.id,
+  ...item.tags,
+  ...item.commands.map((c) => c.run),
+  ...item.links.flatMap((l) => [l.label, l.url]),
+  ...Object.entries(item.fields).flatMap(([k, v]) => [k, String(v)]),
+]
+  .join(' ')
+  .toLowerCase();
+
+const fieldEntries = Object.entries(item.fields);
+---
+
+<article
+  class="item-card"
+  data-item-card
+  data-item-id={item.id}
+  data-tags={JSON.stringify(item.tags)}
+  data-search={searchText}
+>
+  <div class="item-head">
+    <input
+      type="checkbox"
+      class="item-check"
+      data-item-id={item.id}
+      aria-label={`选择 ${item.name}`}
+    />
+    <div class="item-title-wrap">
+      <h2 class="item-name">{item.name}</h2>
+      {item.desc && <p class="item-desc">{item.desc}</p>}
+    </div>
+  </div>
+
+  {
+    item.tags.length > 0 && (
+      <div class="item-tags">
+        {item.tags.map((tag) => (
+          <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+            {tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    item.commands.length > 0 && (
+      <div class="item-commands">
+        {item.commands.map((cmd) => (
+          <div class="command-row">
+            <span class:list={['os-badge', `os-${cmd.os}`]}>{osLabels[cmd.os] ?? cmd.os}</span>
+            <code class="command-text">{cmd.run}</code>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy={cmd.run}
+              aria-label={`复制 ${item.name} 的安装命令`}
+            >
+              复制
+            </button>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    item.links.length > 0 && (
+      <div class="item-links">
+        {item.links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label || link.url} ↗
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    fieldEntries.length > 0 && (
+      <dl class="item-fields">
+        {fieldEntries.map(([key, value]) => (
+          <>
+            <dt>{key}</dt>
+            <dd>{String(value)}</dd>
+          </>
+        ))}
+      </dl>
+    )
+  }
+</article>
