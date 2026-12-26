@@ -13,8 +13,8 @@
   --accent-text: #a84822;
   --danger: #c0392b;
   --danger-soft: #fbe5e1;
-  --code-bg: #f3ede4;
-  --code-text: #3a3027;
+  --code-bg: #2b241e;
+  --code-text: #f4ece2;
   --shadow-sm: 0 1px 2px rgba(74, 52, 35, 0.07);
   --shadow-md: 0 10px 30px rgba(74, 52, 35, 0.16);
   --radius: 12px;
@@ -38,8 +38,8 @@
     --accent-text: #f0ab7f;
     --danger: #f28b82;
     --danger-soft: rgba(248, 113, 113, 0.14);
-    --code-bg: #2a231d;
-    --code-text: #e8ddd1;
+    --code-bg: #14110f;
+    --code-text: #f0e8de;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
     --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
   }
@@ -284,22 +284,24 @@ main.container {
 .item-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 5px;
+  margin-top: 12px;
 }
 
 .tag {
-  font-size: 12px;
-  padding: 1px 8px;
+  font-size: 11.5px;
+  padding: 0 7px;
   border-radius: 999px;
-  background: var(--bg-subtle);
+  background: transparent;
   color: var(--text-muted);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
+  line-height: 1.7;
 }
 
 .tag:hover {
   color: var(--accent-text);
   background: var(--accent-soft);
+  border-color: transparent;
   text-decoration: none;
 }
 
@@ -358,9 +360,9 @@ main.container {
   align-items: center;
   gap: 8px;
   background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 5px 6px 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  padding: 6px 7px 6px 10px;
 }
 
 .os-badge {
@@ -377,13 +379,32 @@ main.container {
 .command-text {
   flex: 1;
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.55;
   background: transparent;
   border: 0;
   padding: 0;
   color: var(--code-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.command-row .copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e8ddd1;
+}
+
+.command-row .copy-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.command-row .copy-btn.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .copy-btn {
@@ -440,7 +461,7 @@ main.container {
   flex-wrap: wrap;
   gap: 6px 12px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .item-links a {
@@ -452,7 +473,7 @@ main.container {
   grid-template-columns: auto 1fr;
   gap: 3px 10px;
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .item-fields dt {

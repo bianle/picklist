@@ -116,7 +116,7 @@ src/pages/index.astro           全部条目
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
 src/scripts/clipboard.ts        剪贴板复制工具
 src/scripts/command-palette.ts  命令面板搜索与执行逻辑
-src/scripts/picklist.ts         卡片命令复制
+src/scripts/picklist.ts         卡片命令复制、平台 Tab
 src/admin/admin.astro           录入后台页面（仅 dev 注入）
 src/admin/client.ts             后台表单逻辑
 src/admin/api/items.ts          GET 读取 / POST 增删改、标签重命名/删除（仅 dev 注入）

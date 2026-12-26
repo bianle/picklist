@@ -51,18 +51,6 @@ for (const cmd of item.commands) {
   </div>
 
   {
-    item.tags.length > 0 && (
-      <div class="item-tags">
-        {item.tags.map((tag) => (
-          <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
-            {tag}
-          </a>
-        ))}
-      </div>
-    )
-  }
-
-  {
     item.commands.length > 0 && (
       <div class="item-commands">
         {osGroups.length > 1 && (
@@ -131,6 +119,18 @@ for (const cmd of item.commands) {
               </div>
             ))}
           </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    item.tags.length > 0 && (
+      <div class="item-tags">
+        {item.tags.map((tag) => (
+          <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+            {tag}
+          </a>
         ))}
       </div>
     )
