@@ -22,6 +22,7 @@ export const itemSchema = z.object({
     .regex(/^[a-z0-9][a-z0-9_-]*$/, 'ID 只能包含小写字母、数字、- 和 _'),
   name: z.string().trim().min(1, '名称不能为空'),
   desc: z.string().trim().default(''),
+  icon: z.string().trim().optional(),
   tags: z.array(z.string().trim().min(1)).default([]),
   commands: z.array(commandSchema).default([]),
   links: z.array(linkSchema).default([]),

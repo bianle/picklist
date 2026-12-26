@@ -3,6 +3,7 @@ import { codeToHtml } from 'shiki';
 import type { Item } from '../schema';
 import { codeTheme } from '../lib/code-theme';
 import { osLabels } from '../lib/labels';
+import { logoHue, logoText } from '../lib/logo';
 import { tagSlug } from '../lib/normalize';
 
 interface Props {
@@ -11,9 +12,32 @@ interface Props {
 
 const { item } = Astro.props;
 
+type DescPart = { type: 'text'; text: string } | { type: 'link'; text: string; url: string };
+
+function parseDescription(input: string): DescPart[] {
+  const parts: DescPart[] = [];
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  let lastIndex = 0;
+  for (const match of input.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      parts.push({ type: 'text', text: input.slice(lastIndex, index) });
+    }
+    parts.push({ type: 'link', text: match[1] ?? '', url: match[2] ?? '' });
+    lastIndex = index + match[0].length;
+  }
+  if (lastIndex < input.length) {
+    parts.push({ type: 'text', text: input.slice(lastIndex) });
+  }
+  return parts;
+}
+
+const descParts = item.desc ? parseDescription(item.desc) : [];
+const plainDesc = item.desc.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1 $2');
+
 const searchText = [
   item.name,
-  item.desc,
+  plainDesc,
   item.id,
   ...item.tags,
   ...item.commands.map((c) => c.run),
@@ -24,6 +48,9 @@ const searchText = [
   .toLowerCase();
 
 const fieldEntries = Object.entries(item.fields);
+const monogram = logoText(item.name);
+const hue = logoHue(item.id || item.name);
+const icon = item.icon?.trim() ?? '';
 
 type Command = (typeof item.commands)[number];
 const osGroups: { os: string; label: string; commands: Command[] }[] = [];
@@ -66,10 +93,43 @@ await Promise.all(
   data-search={searchText}
 >
   <div class="item-head">
-    <div class="item-title-wrap">
+    <span
+      class:list={['item-logo', icon && 'has-icon']}
+      style={`--logo-h: ${hue}`}
+      aria-hidden="true"
+    >
+      {icon && <img class="item-logo-img" src={icon} alt="" loading="lazy" decoding="async" />}
+      <span class="item-logo-text">{monogram}</span>
+    </span>
+    <div class="item-title-row">
       <h2 class="item-name">{item.name}</h2>
-      {item.desc && <p class="item-desc">{item.desc}</p>}
+      {
+        item.links.length > 0 && (
+          <div class="item-links">
+            {item.links.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label || link.url}
+              </a>
+            ))}
+          </div>
+        )
+      }
     </div>
+    {
+      item.desc && (
+        <p class="item-desc">
+          {descParts.map((part) =>
+            part.type === 'link' ? (
+              <a href={part.url} target="_blank" rel="noopener noreferrer">
+                {part.text}
+              </a>
+            ) : (
+              part.text
+            ),
+          )}
+        </p>
+      )
+    }
   </div>
 
   {
@@ -154,18 +214,6 @@ await Promise.all(
         {item.tags.map((tag) => (
           <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
             {tag}
-          </a>
-        ))}
-      </div>
-    )
-  }
-
-  {
-    item.links.length > 0 && (
-      <div class="item-links">
-        {item.links.map((link) => (
-          <a href={link.url} target="_blank" rel="noopener noreferrer">
-            {link.label || link.url} ↗
           </a>
         ))}
       </div>

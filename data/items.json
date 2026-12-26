@@ -107,7 +107,7 @@
     {
       "id": "keepassxc",
       "name": "KeePassXC",
-      "desc": "密码管理，需先装 VC++ 运行库",
+      "desc": "密码管理，需先装 [VC++ 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)",
       "tags": [
         "软件",
         "windows",
@@ -121,8 +121,8 @@
       ],
       "links": [
         {
-          "label": "VC++ 运行库",
-          "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+          "label": "官网",
+          "url": "https://keepassxc.org/"
         }
       ],
       "fields": {}

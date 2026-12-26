@@ -38,7 +38,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 `/admin` 只在 `astro dev` 时由 `astro.config.mjs` 注入，`astro build` 不会产出它，也不存在线上写接口；开发服务器只监听 `127.0.0.1`。
 
 - 左侧列表可筛选，点击条目编辑；“+ 新建”创建条目。
-- 表单字段：名称（必填）、ID（留空自动生成，创建后不可修改）、描述、标签、命令（平台 + 命令，可多条）、链接（名称 + URL）、自定义字段（键值对）。
+- 表单字段：名称（必填）、ID（留空自动生成，创建后不可修改）、描述、Logo（可选）、标签、命令（平台 + 命令，可多条）、链接（名称 + URL）、自定义字段（键值对）。
 - 标签输入：回车或逗号确认；下方“已有标签”可点击添加；也支持不按回车直接保存时自动收进。
 - 标签管理（左下角折叠面板）：可对标签重命名（批量更新所有条目）或删除（只移除标签，不删条目）。
 - 保存：写入 `data/items.json`，先写临时文件再 rename，避免写坏文件；保存前由 Zod 校验。
@@ -58,6 +58,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
       "id": "git",
       "name": "Git",
       "desc": "版本控制",
+      "icon": "/icons/git.svg",
       "tags": ["软件", "windows", "开发工具"],
       "commands": [
         { "os": "windows", "run": "winget install -e --id Git.Git" },
@@ -72,6 +73,8 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 
 - `version`：固定为 `1`。
 - `os` 取值：`windows` / `linux` / `macos` / `other`。
+- `icon`：可选，图片 URL 或本地路径（如 `/icons/git.svg`）；留空时按名称生成暖色系字母 Logo，加载失败也会自动回退。
+- `desc`：支持简单 Markdown 链接 `[文字](https://...)`，会渲染为描述内的行内链接。
 - `tags`、`commands`、`links`、`fields` 都可以为空；非软件条目用 `fields` 扩展任意键值即可。
 - 构建时 `src/lib/data.ts` 读取并用 Zod 校验；JSON 不合法会直接让构建失败并给出字段路径。
 

@@ -16,6 +16,7 @@ interface Item {
   id: string;
   name: string;
   desc: string;
+  icon?: string;
   tags: string[];
   commands: Command[];
   links: LinkItem[];
@@ -26,6 +27,7 @@ interface RawItem {
   id: string;
   name: string;
   desc: string;
+  icon: string;
   tags: string[];
   commands: Command[];
   links: LinkItem[];
@@ -52,6 +54,7 @@ const form = $<HTMLFormElement>('item-form');
 const fName = $<HTMLInputElement>('f-name');
 const fId = $<HTMLInputElement>('f-id');
 const fDesc = $<HTMLTextAreaElement>('f-desc');
+const fIcon = $<HTMLInputElement>('f-icon');
 const formTitle = $<HTMLElement>('form-title');
 const saveStatus = $<HTMLElement>('save-status');
 const saveBtn = $<HTMLButtonElement>('save-btn');
@@ -288,6 +291,7 @@ function collectRaw(): RawItem {
     id: fId.value.trim().toLowerCase(),
     name: fName.value.trim(),
     desc: fDesc.value.trim(),
+    icon: fIcon.value.trim(),
     tags: collectTags(),
     commands: collectCommands(),
     links: collectLinks(),
@@ -338,6 +342,7 @@ function openItem(item: Item | null): void {
   fId.value = item?.id ?? '';
   fId.disabled = Boolean(item);
   fDesc.value = item?.desc ?? '';
+  fIcon.value = item?.icon ?? '';
   draftTags = item ? [...item.tags] : [];
   renderTags();
   renderCommands(item?.commands ?? []);

@@ -109,6 +109,7 @@ export const POST: APIRoute = async ({ request }) => {
         id,
         name: raw.name,
         desc: raw.desc ?? '',
+        icon: typeof raw.icon === 'string' ? raw.icon.trim() : '',
         tags: normalizeTags(Array.isArray(raw.tags) ? raw.tags.map(String) : []),
         commands: Array.isArray(raw.commands) ? raw.commands : [],
         links: Array.isArray(raw.links) ? raw.links : [],

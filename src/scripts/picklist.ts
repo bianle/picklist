@@ -1,5 +1,18 @@
 import { copyText } from './clipboard';
 
+document.addEventListener(
+  'error',
+  (event) => {
+    const target = event.target;
+    if (target instanceof HTMLImageElement && target.classList.contains('item-logo-img')) {
+      const wrap = target.closest<HTMLElement>('.item-logo');
+      target.remove();
+      wrap?.classList.remove('has-icon');
+    }
+  },
+  true,
+);
+
 function activateTab(tab: HTMLButtonElement): void {
   const container = tab.closest('.item-commands');
   if (!container) return;
