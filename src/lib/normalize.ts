@@ -1,3 +1,5 @@
+import { pinyin } from 'pinyin-pro';
+
 /** 统一标签写法：去掉前导 #、压缩空白、英文转小写。 */
 export function normalizeTag(tag: string): string {
   return tag
@@ -41,10 +43,18 @@ export function slugifyAscii(input: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-/** 为新建条目生成唯一 ID；名称为纯中文等无法生成时回退到 item-xxxx。 */
+/** 为新建条目生成唯一 ID；纯中文名称会转成拼音 slug，无法生成时回退到 item-xxxx。 */
 export function generateItemId(name: string, existingIds: Iterable<string>): string {
   const existing = new Set(existingIds);
-  const base = slugifyAscii(name) || `item-${Date.now().toString(36)}`;
+  let pinyinSlug = '';
+  try {
+    pinyinSlug = slugifyAscii(
+      pinyin(name, { toneType: 'none', type: 'array' }).join(''),
+    );
+  } catch {
+    pinyinSlug = '';
+  }
+  const base = slugifyAscii(name) || pinyinSlug || `item-${Date.now().toString(36)}`;
   if (!existing.has(base)) return base;
   for (let i = 2; i < 1000; i++) {
     const candidate = `${base}-${i}`;
