@@ -62,5 +62,11 @@ if (root) {
     searchInput?.focus();
   });
 
+  document.addEventListener('picklist:clear-filters', () => {
+    activeTags.clear();
+    if (searchInput) searchInput.value = '';
+    apply();
+  });
+
   apply();
 }

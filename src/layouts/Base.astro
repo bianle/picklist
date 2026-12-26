@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import CommandPalette from '../components/CommandPalette.astro';
+import { buildTagGroups, getItems } from '../lib/data';
 
 interface Props {
   title?: string;
@@ -10,6 +12,24 @@ const {
   title = 'Picklist · 清单',
   description = '标签化清单：软件、命令和其他条目，可筛选与复制命令。',
 } = Astro.props;
+
+const items = getItems();
+const tagGroups = buildTagGroups(items);
+const paletteData = JSON.stringify({
+  items: items.map(({ id, name, desc, tags, commands, links }) => ({
+    id,
+    name,
+    desc,
+    tags,
+    commands,
+    links,
+  })),
+  tags: tagGroups.map(({ tag, slug, items: tagItems }) => ({
+    tag,
+    slug,
+    count: tagItems.length,
+  })),
+}).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -33,6 +53,10 @@ const {
         </a>
         <nav class="site-nav" aria-label="主导航">
           <a href="/">全部条目</a>
+          <button type="button" class="cmdk-trigger" data-cmdk-open aria-label="打开命令面板">
+            <span>搜索</span>
+            <kbd data-cmdk-key>Ctrl K</kbd>
+          </button>
         </nav>
       </div>
     </header>
@@ -45,8 +69,12 @@ const {
       <div class="container">本地表单维护 · 静态站点生成</div>
     </footer>
 
+    <CommandPalette />
+
+    <script type="application/json" id="palette-data" set:html={paletteData}></script>
     <script>
       import '../scripts/picklist';
+      import '../scripts/command-palette';
     </script>
   </body>
 </html>

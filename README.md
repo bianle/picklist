@@ -78,6 +78,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 ## 站点交互
 
 - **筛选**：搜索框匹配名称、描述、标签、命令、链接、自定义字段；顶部标签为多选 AND 筛选；卡片上的标签可点进对应标签页。
+- **命令面板**：按 `Ctrl+K`（macOS 为 `⌘K`）或点击顶部“搜索”打开，可快速跳转条目、标签，或复制命令、打开链接；支持方向键选择、`Enter` 执行、`Esc` 关闭。
 - **复制**：每条命令可单独复制。
 
 ## 从 winget 笔记导入
@@ -109,9 +110,12 @@ src/lib/data.ts                 读取 + 校验 items.json、生成标签分组
 src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
 src/layouts/Base.astro          站点布局
 src/components/ItemCard.astro   条目卡片
+src/components/CommandPalette.astro 命令面板结构
 src/pages/index.astro           全部条目 + 搜索/标签筛选
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
-src/scripts/picklist.ts         复制命令
+src/scripts/clipboard.ts        剪贴板复制工具
+src/scripts/command-palette.ts  命令面板搜索与执行逻辑
+src/scripts/picklist.ts         卡片命令复制
 src/scripts/filter.ts           首页搜索与标签筛选
 src/admin/admin.astro           录入后台页面（仅 dev 注入）
 src/admin/client.ts             后台表单逻辑
