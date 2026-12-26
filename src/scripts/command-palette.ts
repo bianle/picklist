@@ -99,17 +99,13 @@ function revealItem(id: string): void {
     window.location.href = `/#item-${encodeURIComponent(id)}`;
     return;
   }
-  document.dispatchEvent(new CustomEvent('picklist:clear-filters'));
-  requestAnimationFrame(() => {
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    flashCard(card);
-  });
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  flashCard(card);
 }
 
 function buildEntries(): Entry[] {
   const data = readPaletteData();
   const entries: Entry[] = [];
-  const hasFilters = Boolean(document.querySelector('[data-filter-root]'));
 
   entries.push({
     kind: 'action',
@@ -123,21 +119,6 @@ function buildEntries(): Entry[] {
       window.location.href = '/';
     },
   });
-
-  if (hasFilters) {
-    entries.push({
-      kind: 'action',
-      group: '导航',
-      kindLabel: '操作',
-      title: '清除筛选',
-      subtitle: '清空搜索词与标签筛选',
-      search: '清除筛选 重置 clear filters',
-      titleLower: '清除筛选',
-      run: () => {
-        document.dispatchEvent(new CustomEvent('picklist:clear-filters'));
-      },
-    });
-  }
 
   for (const tag of data.tags) {
     entries.push({

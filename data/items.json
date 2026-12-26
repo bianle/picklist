@@ -74,19 +74,6 @@
       "fields": {}
     },
     {
-      "id": "ortu",
-      "name": "Ortu",
-      "desc": "剪贴板管理；目前没winget",
-      "tags": [
-        "软件",
-        "windows",
-        "工具箱"
-      ],
-      "commands": [],
-      "links": [],
-      "fields": {}
-    },
-    {
       "id": "nanazip",
       "name": "NanaZip",
       "desc": "压缩工具",

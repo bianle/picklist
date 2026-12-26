@@ -9,50 +9,13 @@ const tagGroups = buildTagGroups(items);
 
 <Base>
   <section class="hero">
-    <h1>清单</h1>
+    <h1>软件清单</h1>
     <p>
-      共 {items.length} 个条目 · {tagGroups.length} 个标签。点击标签可查看同标签下的全部条目。
+      共 {items.length} 个条目 · {tagGroups.length} 个标签。点击标签可查看同标签下的全部条目，按 Ctrl+K 可快速搜索。
     </p>
-  </section>
-
-  <section class="filters" data-filter-root aria-label="筛选条目">
-    <div class="filter-row">
-      <input
-        type="search"
-        class="search-input"
-        placeholder="搜索名称、描述、标签或命令…"
-        data-search-input
-        aria-label="搜索条目"
-      />
-      <span class="filter-result" data-result-count>显示 {items.length} / {items.length}</span>
-    </div>
-    <div class="tag-filter" role="group" aria-label="按标签筛选">
-      {
-        tagGroups.map(({ tag, items: tagItems }) => (
-          <button
-            type="button"
-            class="tag-chip tag-filter-chip"
-            data-tag-filter={tag}
-            aria-pressed="false"
-          >
-            {tag}
-            <span class="tag-count">{tagItems.length}</span>
-          </button>
-        ))
-      }
-    </div>
   </section>
 
   <div class="item-grid" data-item-grid>
     {items.map((item) => <ItemCard item={item} />)}
   </div>
-
-  <div class="empty-state" data-empty-state hidden>
-    <span>没有匹配的条目</span>
-    <button type="button" class="btn btn-sm" data-clear-filters>清除筛选</button>
-  </div>
-
-  <script>
-    import '../scripts/filter';
-  </script>
 </Base>

@@ -2,7 +2,7 @@
 
 标签驱动的个人清单站：所有内容都是带标签的条目（软件、命令、书、任意东西），本地表单录入到 `data/items.json`，Astro 生成静态页面。
 
-- **站点**：`/` 展示全部条目，支持搜索、多标签 AND 筛选；`/tags/[tag]` 为每个标签自动生成的聚合页。
+- **站点**：`/` 展示全部条目，支持命令面板快速搜索；`/tags/[tag]` 为每个标签自动生成的聚合页。
 - **录入后台**：仅开发环境可用的 `/admin`，表单直接读写 `data/items.json`，构建产物不包含后台和写接口。
 - **数据**：一个扁平的 `items` 数组，没有“页面/清单”层级；条目的 `tags` 是唯一的组织维度。
 
@@ -77,7 +77,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 
 ## 站点交互
 
-- **筛选**：搜索框匹配名称、描述、标签、命令、链接、自定义字段；顶部标签为多选 AND 筛选；卡片上的标签可点进对应标签页。
+- **标签跳转**：卡片上的标签可点进对应标签页。
 - **平台 Tab**：单平台条目直接显示命令；多平台条目按平台分 Tab，支持鼠标点击和方向键切换。
 - **命令面板**：按 `Ctrl+K`（macOS 为 `⌘K`）或点击顶部“搜索”打开，可快速跳转条目、标签，或复制命令、打开链接；支持方向键选择、`Enter` 执行、`Esc` 关闭。
 - **复制**：每条命令可单独复制。
@@ -112,12 +112,11 @@ src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
 src/layouts/Base.astro          站点布局
 src/components/ItemCard.astro   条目卡片
 src/components/CommandPalette.astro 命令面板结构
-src/pages/index.astro           全部条目 + 搜索/标签筛选
+src/pages/index.astro           全部条目
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
 src/scripts/clipboard.ts        剪贴板复制工具
 src/scripts/command-palette.ts  命令面板搜索与执行逻辑
 src/scripts/picklist.ts         卡片命令复制
-src/scripts/filter.ts           首页搜索与标签筛选
 src/admin/admin.astro           录入后台页面（仅 dev 注入）
 src/admin/client.ts             后台表单逻辑
 src/admin/api/items.ts          GET 读取 / POST 增删改、标签重命名/删除（仅 dev 注入）

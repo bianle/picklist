@@ -227,88 +227,6 @@ main.container {
   color: var(--text-muted);
 }
 
-/* ---------- 筛选区 ---------- */
-
-.filters {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.filter-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.search-input {
-  flex: 1 1 280px;
-  min-width: 0;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg);
-  outline: none;
-}
-
-.search-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.filter-result {
-  font-size: 13px;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.tag-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 13px;
-  line-height: 1.5;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.tag-chip:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
-  text-decoration: none;
-}
-
-.tag-chip.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.tag-count {
-  font-size: 11px;
-  opacity: 0.7;
-}
-
-.tag-chip.is-active .tag-count {
-  opacity: 0.85;
-}
-
 /* ---------- 条目卡片 ---------- */
 
 .item-grid {
@@ -634,17 +552,6 @@ main.container {
 .icon-btn:hover {
   background: var(--bg-subtle);
   color: var(--text);
-}
-
-.empty-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 48px 16px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  color: var(--text-muted);
 }
 
 /* ---------- 命令面板 ---------- */
