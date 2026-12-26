@@ -78,6 +78,23 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 - `tags`、`commands`、`links`、`fields` 都可以为空；非软件条目用 `fields` 扩展任意键值即可。
 - 构建时 `src/lib/data.ts` 读取并用 Zod 校验；JSON 不合法会直接让构建失败并给出字段路径。
 
+## 图标
+
+- 未配置 `icon` 时由 `src/lib/logo.ts` 按名称生成暖色系字母 Logo。
+- 真实软件图标主要来自 [Simple Icons](https://simpleicons.org/)，已下载到 `public/icons/`，并在对应条目的 `icon` 字段中引用，例如 `/icons/git.svg`。
+- 图标优先使用 SVG；只有官网仅提供位图时才使用 PNG，建议缩放到 64×64 或 128×128 后放入 `public/icons/`。
+- 未匹配到图标的条目继续显示字母 Logo；图片加载失败时也会自动回退。
+
+其他可用的图标来源：
+
+- [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons)：自托管应用的 PNG/SVG/WebP 图标
+- [selfh.st/icons](https://selfh.st/icons/)：风格统一的开源自托管项目图标
+- [Iconify](https://iconify.design/)：聚合多个图标集的通用图标搜索
+- [Wikimedia Commons](https://commons.wikimedia.org/)：许多软件的高清 SVG Logo
+- [VectorLogoZone](https://www.vectorlogo.zone/)：矢量品牌 Logo 集合
+- [SVG Repo](https://www.svgrepo.com/) / [SeekLogo](https://seeklogo.com/)：数量较多，使用时注意来源和授权
+- 软件官网的 Press Kit / Brand Assets 页面，以及 Microsoft Store、App Store 图标
+
 ## 站点交互
 
 - **排序**：首页和标签页右上角的胶囊按钮支持默认顺序、名称升序、名称降序，偏好保存在浏览器 `localStorage`。
@@ -110,13 +127,16 @@ D:\bl\notebook\3 开发笔记\windows\windows软件\winget常用软件.md
 
 ```
 data/items.json                 所有条目（唯一数据源）
+public/icons/                   本地软件图标（主要来自 Simple Icons）
 scripts/import-winget.mjs       一次性导入脚本
 src/schema.ts                   Zod schema（表单接口与站点共用）
 src/lib/data.ts                 读取 + 校验 items.json、生成标签分组
 src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
+src/lib/logo.ts                 字母 Logo 文本与暖色色相生成
+src/lib/code-theme.ts           暖色系 Shiki 命令高亮主题
 src/layouts/Base.astro          站点布局
 src/components/ItemCard.astro   条目卡片
-src/components/SortSelect.astro 排序下拉框
+src/components/SortSelect.astro 排序胶囊按钮
 src/components/CommandPalette.astro 命令面板结构
 src/pages/index.astro           全部条目
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
