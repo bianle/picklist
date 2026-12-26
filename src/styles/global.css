@@ -301,6 +301,11 @@ main.container {
   user-select: none;
 }
 
+.item-logo.has-icon {
+  background: #f7f2ea;
+  border-color: #e4d9ca;
+}
+
 .item-logo.has-icon .item-logo-text {
   display: none;
 }

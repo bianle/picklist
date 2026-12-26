@@ -4,7 +4,7 @@
     {
       "id": "unigetui",
       "name": "UniGetUI",
-      "desc": "winget 等的 UI 界面",
+      "desc": "统一管理 winget、Scoop、Chocolatey 等包管理器的图形界面",
       "tags": [
         "软件",
         "windows",
@@ -22,7 +22,7 @@
     {
       "id": "clash-verge",
       "name": "Clash Verge",
-      "desc": "代理客户端",
+      "desc": "基于 Clash 内核的 Windows 代理客户端，支持规则与订阅管理",
       "tags": [
         "软件",
         "windows",
@@ -40,7 +40,7 @@
     {
       "id": "powertoys",
       "name": "PowerToys",
-      "desc": "微软效率工具集",
+      "desc": "微软官方效率工具集，含窗口布局、命令面板、快捷键等实用功能",
       "tags": [
         "软件",
         "windows",
@@ -58,7 +58,7 @@
     {
       "id": "ditto",
       "name": "Ditto",
-      "desc": "剪贴板管理",
+      "desc": "Windows 剪贴板历史管理工具，支持搜索与固定常用内容",
       "tags": [
         "软件",
         "windows",
@@ -76,7 +76,7 @@
     {
       "id": "nanazip",
       "name": "NanaZip",
-      "desc": "压缩工具",
+      "desc": "基于 7-Zip 的现代压缩工具，支持右键菜单与 Windows 11 新菜单",
       "tags": [
         "软件",
         "windows",
@@ -107,7 +107,8 @@
     {
       "id": "keepassxc",
       "name": "KeePassXC",
-      "desc": "密码管理，需先装 [VC++ 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)",
+      "desc": "开源离线密码管理器，本地加密存储密码，支持浏览器扩展与自动填充，需先装 [VC++ 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)",
+      "icon": "/icons/keepassxc.svg",
       "tags": [
         "软件",
         "windows",
@@ -130,7 +131,8 @@
     {
       "id": "localsend",
       "name": "LocalSend",
-      "desc": "局域网文件传输",
+      "desc": "开源跨平台局域网文件传输工具，无需联网或账号",
+      "icon": "/icons/localsend.svg",
       "tags": [
         "软件",
         "windows",
@@ -148,7 +150,7 @@
     {
       "id": "spacesniffer",
       "name": "SpaceSniffer",
-      "desc": "磁盘空间分析",
+      "desc": "磁盘空间分析工具，用矩形树图直观展示文件占用",
       "tags": [
         "软件",
         "windows",
@@ -166,7 +168,7 @@
     {
       "id": "snipaste",
       "name": "Snipaste",
-      "desc": "截图贴图",
+      "desc": "截图与贴图工具，支持标注、取色和将截图置顶显示",
       "tags": [
         "软件",
         "windows",
@@ -184,7 +186,7 @@
     {
       "id": "fastfetch",
       "name": "Fastfetch",
-      "desc": "系统信息",
+      "desc": "快速查看系统硬件与软件信息的命令行工具，支持自定义显示",
       "tags": [
         "软件",
         "windows",
@@ -202,7 +204,7 @@
     {
       "id": "btop4win",
       "name": "btop4win",
-      "desc": "终端资源监控",
+      "desc": "Windows 下的终端系统资源监控工具，可视化显示 CPU、内存与网络",
       "tags": [
         "软件",
         "windows",
@@ -220,7 +222,8 @@
     {
       "id": "autohotkey",
       "name": "AutoHotkey",
-      "desc": "自动化脚本",
+      "desc": "Windows 自动化脚本工具，用脚本定义快捷键、热字串和窗口操作",
+      "icon": "/icons/autohotkey.svg",
       "tags": [
         "软件",
         "windows",
@@ -238,7 +241,7 @@
     {
       "id": "crystaldiskmark",
       "name": "CrystalDiskMark",
-      "desc": "磁盘测速",
+      "desc": "磁盘读写性能测试工具，测量硬盘与固态硬盘的读写速度",
       "tags": [
         "软件",
         "windows",
@@ -256,7 +259,7 @@
     {
       "id": "everything",
       "name": "Everything",
-      "desc": "文件搜索",
+      "desc": "极速文件名搜索工具，基于 NTFS 索引快速定位本地文件",
       "tags": [
         "软件",
         "windows",
@@ -274,7 +277,7 @@
     {
       "id": "jq",
       "name": "jq",
-      "desc": "json解析",
+      "desc": "命令行 JSON 处理工具，支持过滤、查询和转换 JSON 数据",
       "tags": [
         "软件",
         "windows",
@@ -292,7 +295,7 @@
     {
       "id": "whois",
       "name": "whois",
-      "desc": "",
+      "desc": "Sysinternals 出品的命令行 Whois 查询工具，用于查询域名注册信息",
       "tags": [
         "软件",
         "windows",
@@ -310,7 +313,7 @@
     {
       "id": "powershell",
       "name": "PowerShell",
-      "desc": "新版 PowerShell",
+      "desc": "微软跨平台命令行 Shell 与脚本环境，支持对象化管道和自动化任务",
       "tags": [
         "软件",
         "windows",
@@ -328,7 +331,8 @@
     {
       "id": "starship",
       "name": "Starship",
-      "desc": "终端提示符",
+      "desc": "跨 Shell 的终端提示符定制工具，显示 Git 状态、语言版本等信息",
+      "icon": "/icons/starship.svg",
       "tags": [
         "软件",
         "windows",
@@ -346,7 +350,8 @@
     {
       "id": "synology-drive",
       "name": "Synology Drive",
-      "desc": "群晖同步",
+      "desc": "群晖 NAS 的文件同步与备份客户端，支持多设备文件共享与协作",
+      "icon": "/icons/synology-drive.svg",
       "tags": [
         "软件",
         "windows",
@@ -364,7 +369,7 @@
     {
       "id": "xunlei",
       "name": "迅雷",
-      "desc": "",
+      "desc": "迅雷下载客户端，支持 HTTP、BT 与磁力链接下载",
       "tags": [
         "软件",
         "windows",
@@ -382,7 +387,8 @@
     {
       "id": "baidu-netdisk",
       "name": "百度网盘",
-      "desc": "",
+      "desc": "百度网盘桌面客户端，用于文件上传、下载与多端同步",
+      "icon": "/icons/baidu-netdisk.svg",
       "tags": [
         "软件",
         "windows",
@@ -400,7 +406,8 @@
     {
       "id": "aliyun-drive",
       "name": "阿里云盘",
-      "desc": "",
+      "desc": "阿里云盘桌面客户端，用于文件存储、下载与多端同步",
+      "icon": "/icons/aliyun-drive.svg",
       "tags": [
         "软件",
         "windows",
@@ -418,7 +425,8 @@
     {
       "id": "qq",
       "name": "QQ",
-      "desc": "",
+      "desc": "腾讯 QQ 即时通讯桌面客户端，支持聊天、群组与文件传输",
+      "icon": "/icons/qq.svg",
       "tags": [
         "软件",
         "windows",
@@ -436,7 +444,8 @@
     {
       "id": "wechat",
       "name": "微信",
-      "desc": "",
+      "desc": "微信桌面客户端，支持聊天、群聊与文件传输",
+      "icon": "/icons/wechat.svg",
       "tags": [
         "软件",
         "windows",
@@ -454,7 +463,8 @@
     {
       "id": "thunderbird",
       "name": "Thunderbird",
-      "desc": "邮件客户端（中文）",
+      "desc": "Mozilla 开源邮件客户端，支持多账户邮件、日历与通讯录",
+      "icon": "/icons/thunderbird.svg",
       "tags": [
         "软件",
         "windows",
@@ -472,7 +482,8 @@
     {
       "id": "vim",
       "name": "Vim",
-      "desc": "",
+      "desc": "高度可定制的模态文本编辑器，支持高效键盘操作与插件扩展",
+      "icon": "/icons/vim.svg",
       "tags": [
         "软件",
         "windows",
@@ -491,7 +502,7 @@
     {
       "id": "vs-code",
       "name": "VS Code",
-      "desc": "",
+      "desc": "微软开源代码编辑器，支持多语言、扩展市场与远程开发",
       "tags": [
         "软件",
         "windows",
@@ -510,7 +521,8 @@
     {
       "id": "cursor",
       "name": "Cursor",
-      "desc": "AI 编辑器",
+      "desc": "基于 VS Code 的 AI 代码编辑器，内置代码补全、对话与 Agent 功能",
+      "icon": "/icons/cursor.svg",
       "tags": [
         "软件",
         "windows",
@@ -529,7 +541,8 @@
     {
       "id": "obsidian",
       "name": "Obsidian",
-      "desc": "",
+      "desc": "基于本地 Markdown 文件的知识库与笔记工具，支持双向链接和插件",
+      "icon": "/icons/obsidian.svg",
       "tags": [
         "软件",
         "windows",
@@ -548,7 +561,8 @@
     {
       "id": "intellij-idea-ultimate",
       "name": "IntelliJ IDEA Ultimate",
-      "desc": "",
+      "desc": "JetBrains 出品的 Java 集成开发环境，支持 Java、Kotlin、Spring 等",
+      "icon": "/icons/intellij-idea-ultimate.svg",
       "tags": [
         "软件",
         "windows",
@@ -567,7 +581,8 @@
     {
       "id": "clion",
       "name": "CLion",
-      "desc": "",
+      "desc": "JetBrains 出品的 C/C++ 集成开发环境，支持 CMake、调试与重构",
+      "icon": "/icons/clion.svg",
       "tags": [
         "软件",
         "windows",
@@ -586,7 +601,8 @@
     {
       "id": "datagrip",
       "name": "DataGrip",
-      "desc": "",
+      "desc": "JetBrains 出品的数据库管理与开发工具，支持多种数据库和 SQL 编辑",
+      "icon": "/icons/datagrip.svg",
       "tags": [
         "软件",
         "windows",
@@ -605,7 +621,8 @@
     {
       "id": "goland",
       "name": "GoLand",
-      "desc": "",
+      "desc": "JetBrains 出品的 Go 语言集成开发环境",
+      "icon": "/icons/goland.svg",
       "tags": [
         "软件",
         "windows",
@@ -624,7 +641,8 @@
     {
       "id": "phpstorm",
       "name": "PhpStorm",
-      "desc": "",
+      "desc": "JetBrains 出品的 PHP 集成开发环境",
+      "icon": "/icons/phpstorm.svg",
       "tags": [
         "软件",
         "windows",
@@ -643,7 +661,8 @@
     {
       "id": "pycharm-professional",
       "name": "PyCharm Professional",
-      "desc": "",
+      "desc": "JetBrains 出品的 Python 集成开发环境专业版，支持 Web 框架与远程开发",
+      "icon": "/icons/pycharm-professional.svg",
       "tags": [
         "软件",
         "windows",
@@ -662,7 +681,8 @@
     {
       "id": "webstorm",
       "name": "WebStorm",
-      "desc": "",
+      "desc": "JetBrains 出品的前端开发集成环境，支持 JavaScript、TypeScript 和主流框架",
+      "icon": "/icons/webstorm.svg",
       "tags": [
         "软件",
         "windows",
@@ -681,7 +701,8 @@
     {
       "id": "weixin-devtools",
       "name": "微信开发者工具",
-      "desc": "",
+      "desc": "微信小程序与公众号开发的官方工具，支持调试、预览和上传",
+      "icon": "/icons/weixin-devtools.svg",
       "tags": [
         "软件",
         "windows",
@@ -700,7 +721,8 @@
     {
       "id": "zed",
       "name": "Zed",
-      "desc": "",
+      "desc": "高性能协作式代码编辑器，基于 Rust 构建，支持多人协作与 AI 功能",
+      "icon": "/icons/zed.svg",
       "tags": [
         "软件",
         "windows",
@@ -719,7 +741,8 @@
     {
       "id": "helix",
       "name": "Helix",
-      "desc": "",
+      "desc": "基于终端的模态文本编辑器，继承 Kakoune 的多选区与快捷键设计",
+      "icon": "/icons/helix.svg",
       "tags": [
         "软件",
         "windows",
@@ -738,7 +761,8 @@
     {
       "id": "emacs",
       "name": "Emacs",
-      "desc": "",
+      "desc": "可扩展的文本编辑器与 Lisp 环境，通过插件可扩展为各种工作工具",
+      "icon": "/icons/emacs.svg",
       "tags": [
         "软件",
         "windows",
@@ -757,7 +781,8 @@
     {
       "id": "neovim",
       "name": "Neovim",
-      "desc": "",
+      "desc": "Vim 的现代化重构版本，支持 Lua 插件、异步任务与 LSP",
+      "icon": "/icons/neovim.svg",
       "tags": [
         "软件",
         "windows",
@@ -776,7 +801,8 @@
     {
       "id": "android-studio",
       "name": "Android Studio",
-      "desc": "",
+      "desc": "Google 官方 Android 开发 IDE，基于 IntelliJ IDEA，包含 SDK 与模拟器",
+      "icon": "/icons/android-studio.svg",
       "tags": [
         "软件",
         "windows",
@@ -795,7 +821,8 @@
     {
       "id": "chrome",
       "name": "Chrome",
-      "desc": "",
+      "desc": "Google Chrome 浏览器，支持扩展、开发者工具与跨设备同步",
+      "icon": "/icons/chrome.svg",
       "tags": [
         "软件",
         "windows",
@@ -814,7 +841,8 @@
     {
       "id": "brave",
       "name": "Brave",
-      "desc": "",
+      "desc": "基于 Chromium 的浏览器，内置广告拦截与隐私保护功能",
+      "icon": "/icons/brave.svg",
       "tags": [
         "软件",
         "windows",
@@ -833,7 +861,8 @@
     {
       "id": "git",
       "name": "Git",
-      "desc": "",
+      "desc": "分布式版本控制系统，用于管理代码历史与多人协作开发",
+      "icon": "/icons/git.svg",
       "tags": [
         "软件",
         "windows",
@@ -852,7 +881,7 @@
     {
       "id": "lazygit",
       "name": "lazygit",
-      "desc": "Git TUI",
+      "desc": "终端图形化 Git 客户端，用键盘快速完成提交、分支、合并等操作",
       "tags": [
         "软件",
         "windows",
@@ -871,7 +900,7 @@
     {
       "id": "delta",
       "name": "delta",
-      "desc": "对比工具",
+      "desc": "Git diff 查看器，提供语法高亮、并排对比和代码导航",
       "tags": [
         "软件",
         "windows",
@@ -890,7 +919,7 @@
     {
       "id": "meld",
       "name": "Meld",
-      "desc": "文件对比",
+      "desc": "图形化文件与目录对比/合并工具，支持 Git 集成",
       "tags": [
         "软件",
         "windows",
@@ -909,7 +938,7 @@
     {
       "id": "fork",
       "name": "Fork",
-      "desc": "Git 图形客户端",
+      "desc": "Windows/macOS 下的 Git 图形客户端，界面简洁，支持可视化提交历史",
       "tags": [
         "软件",
         "windows",
@@ -928,7 +957,8 @@
     {
       "id": "sourcetree",
       "name": "Sourcetree",
-      "desc": "Git 图形客户端",
+      "desc": "Atlassian 出品的免费 Git 图形客户端，支持 Git 与 Mercurial",
+      "icon": "/icons/sourcetree.svg",
       "tags": [
         "软件",
         "windows",
@@ -947,7 +977,8 @@
     {
       "id": "go",
       "name": "Go",
-      "desc": "",
+      "desc": "Go 语言官方工具链与编译器，用于构建高效率、并发友好的程序",
+      "icon": "/icons/go.svg",
       "tags": [
         "软件",
         "windows",
@@ -966,7 +997,8 @@
     {
       "id": "nvm-for-windows",
       "name": "NVM for Windows",
-      "desc": "Node 版本管理",
+      "desc": "Windows 下的 Node.js 版本管理工具，支持切换与安装多个 Node 版本",
+      "icon": "/icons/nvm-for-windows.svg",
       "tags": [
         "软件",
         "windows",
@@ -985,7 +1017,8 @@
     {
       "id": "corretto-8-jdk",
       "name": "Corretto 8 JDK",
-      "desc": "",
+      "desc": "Amazon Corretto 8 OpenJDK 发行版，适用于需要 Java 8 的项目",
+      "icon": "/icons/corretto-8-jdk.svg",
       "tags": [
         "软件",
         "windows",
@@ -1004,7 +1037,8 @@
     {
       "id": "corretto-17-jdk",
       "name": "Corretto 17 JDK",
-      "desc": "",
+      "desc": "Amazon Corretto 17 OpenJDK 发行版，适用于需要 Java 17 的项目",
+      "icon": "/icons/corretto-17-jdk.svg",
       "tags": [
         "软件",
         "windows",
@@ -1023,7 +1057,8 @@
     {
       "id": "rustup",
       "name": "Rustup",
-      "desc": "Rust 工具链",
+      "desc": "Rust 官方工具链安装与管理工具，支持 stable/beta/nightly 切换",
+      "icon": "/icons/rustup.svg",
       "tags": [
         "软件",
         "windows",
@@ -1042,7 +1077,7 @@
     {
       "id": "navicat-premium",
       "name": "Navicat Premium",
-      "desc": "数据库客户端（下载网址未备案）",
+      "desc": "功能全面的数据库管理与开发工具，支持多种数据库和可视化操作",
       "tags": [
         "软件",
         "windows",
@@ -1061,7 +1096,8 @@
     {
       "id": "another-redis-desktop-manager",
       "name": "Another Redis Desktop Manager",
-      "desc": "",
+      "desc": "开源 Redis 桌面管理工具，支持多实例、命令行和树形查看",
+      "icon": "/icons/another-redis-desktop-manager.svg",
       "tags": [
         "软件",
         "windows",
@@ -1080,7 +1116,8 @@
     {
       "id": "redisinsight",
       "name": "RedisInsight",
-      "desc": "",
+      "desc": "Redis 官方出品的可视化管理与调试工具，支持监控、查询和分析",
+      "icon": "/icons/redisinsight.svg",
       "tags": [
         "软件",
         "windows",
@@ -1099,7 +1136,8 @@
     {
       "id": "nginx",
       "name": "nginx",
-      "desc": "",
+      "desc": "高性能 HTTP 与反向代理服务器，常用于静态资源服务和负载均衡",
+      "icon": "/icons/nginx.svg",
       "tags": [
         "软件",
         "windows",
@@ -1118,7 +1156,7 @@
     {
       "id": "tabby",
       "name": "Tabby",
-      "desc": "",
+      "desc": "可扩展的跨平台终端模拟器，支持 SSH 连接、分屏和主题",
       "tags": [
         "软件",
         "windows",
@@ -1137,7 +1175,8 @@
     {
       "id": "wezterm",
       "name": "WezTerm",
-      "desc": "",
+      "desc": "跨平台 GPU 加速终端模拟器，支持多路复用与 Lua 配置",
+      "icon": "/icons/wezterm.svg",
       "tags": [
         "软件",
         "windows",
@@ -1156,7 +1195,8 @@
     {
       "id": "warp",
       "name": "Warp",
-      "desc": "",
+      "desc": "现代化终端工具，支持 AI 命令提示、块状输出和团队协作",
+      "icon": "/icons/warp.svg",
       "tags": [
         "软件",
         "windows",
@@ -1175,7 +1215,7 @@
     {
       "id": "winscp",
       "name": "WinSCP",
-      "desc": "SFTP 客户端",
+      "desc": "Windows 下的 SFTP/SCP/FTP 文件传输客户端，支持目录同步与脚本",
       "tags": [
         "软件",
         "windows",
@@ -1194,7 +1234,8 @@
     {
       "id": "tailscale",
       "name": "Tailscale",
-      "desc": "组网 VPN",
+      "desc": "基于 WireGuard 的零配置组网 VPN，方便安全访问远程设备",
+      "icon": "/icons/tailscale.svg",
       "tags": [
         "软件",
         "windows",
@@ -1213,7 +1254,7 @@
     {
       "id": "scrcpy",
       "name": "scrcpy",
-      "desc": "Android 投屏",
+      "desc": "通过 USB 或 Wi-Fi 将 Android 设备屏幕投射到电脑并进行控制",
       "tags": [
         "软件",
         "windows",
@@ -1232,7 +1273,8 @@
     {
       "id": "yaak",
       "name": "Yaak",
-      "desc": "API 客户端",
+      "desc": "支持 REST、GraphQL、gRPC 等协议的桌面 API 调试客户端",
+      "icon": "/icons/yaak.svg",
       "tags": [
         "软件",
         "windows",
@@ -1251,7 +1293,8 @@
     {
       "id": "httpie",
       "name": "HTTPie",
-      "desc": "API 客户端",
+      "desc": "友好的命令行与桌面 HTTP 客户端，便于调试和测试 API",
+      "icon": "/icons/httpie.svg",
       "tags": [
         "软件",
         "windows",
@@ -1270,7 +1313,8 @@
     {
       "id": "bruno",
       "name": "Bruno",
-      "desc": "API 客户端",
+      "desc": "开源 API 调试与测试客户端，数据以文件形式保存在本地",
+      "icon": "/icons/bruno.svg",
       "tags": [
         "软件",
         "windows",
@@ -1289,7 +1333,8 @@
     {
       "id": "docker-desktop",
       "name": "Docker Desktop",
-      "desc": "",
+      "desc": "Docker 官方桌面应用，用于管理容器、镜像和本地 Kubernetes 环境",
+      "icon": "/icons/docker-desktop.svg",
       "tags": [
         "软件",
         "windows",
@@ -1308,7 +1353,7 @@
     {
       "id": "svg-explorer-extension",
       "name": "SVG Explorer Extension",
-      "desc": "SVG 预览",
+      "desc": "Windows 资源管理器扩展，在文件列表中直接预览 SVG 缩略图",
       "tags": [
         "软件",
         "windows",
@@ -1327,7 +1372,8 @@
     {
       "id": "fontforge",
       "name": "FontForge",
-      "desc": "字体编辑",
+      "desc": "开源字体编辑器，支持创建、修改和转换多种字体格式",
+      "icon": "/icons/fontforge.svg",
       "tags": [
         "软件",
         "windows",
@@ -1346,7 +1392,8 @@
     {
       "id": "inkscape",
       "name": "Inkscape",
-      "desc": "矢量图",
+      "desc": "开源矢量图形编辑软件，适合绘制图标、插画和编辑 SVG",
+      "icon": "/icons/inkscape.svg",
       "tags": [
         "软件",
         "windows",
@@ -1365,7 +1412,7 @@
     {
       "id": "dbx",
       "name": "DBX",
-      "desc": "",
+      "desc": "轻量开源跨平台数据库客户端，支持 MySQL、PostgreSQL、SQLite 等 100+ 数据库",
       "tags": [
         "软件",
         "windows",
@@ -1384,7 +1431,7 @@
     {
       "id": "gzip",
       "name": "Gzip",
-      "desc": "命令行压缩",
+      "desc": "GNU 命令行压缩工具，使用 gzip 算法压缩与解压文件",
       "tags": [
         "软件",
         "windows",
@@ -1403,7 +1450,7 @@
     {
       "id": "antigravity",
       "name": "Antigravity",
-      "desc": "",
+      "desc": "Google 推出的 AI 优先编程平台，提供独立 IDE 与多编辑器 Agent 扩展",
       "tags": [
         "软件",
         "windows",
@@ -1422,7 +1469,7 @@
     {
       "id": "tuckr",
       "name": "Tuckr",
-      "desc": "",
+      "desc": "受 GNU Stow 启发的跨平台 dotfiles 管理工具，通过符号链接部署配置",
       "tags": [
         "软件",
         "windows",
@@ -1441,7 +1488,8 @@
     {
       "id": "ab-download-manager",
       "name": "AB Download Manager",
-      "desc": "",
+      "desc": "开源下载管理器，支持多线程下载、队列管理和浏览器扩展",
+      "icon": "/icons/ab-download-manager.svg",
       "tags": [
         "软件",
         "windows",
@@ -1460,7 +1508,8 @@
     {
       "id": "rclone",
       "name": "Rclone",
-      "desc": "云存储同步",
+      "desc": "命令行云存储同步工具，支持 70 多种云盘和对象存储服务",
+      "icon": "/icons/rclone.svg",
       "tags": [
         "软件",
         "windows",
@@ -1479,7 +1528,8 @@
     {
       "id": "go-task",
       "name": "go-task",
-      "desc": "",
+      "desc": "用 YAML 定义任务并执行的命令行任务运行器，类似 Makefile",
+      "icon": "/icons/go-task.svg",
       "tags": [
         "软件",
         "windows",
@@ -1498,7 +1548,8 @@
     {
       "id": "just",
       "name": "just",
-      "desc": "",
+      "desc": "命令行任务运行器，用 justfile 管理常用命令和脚本",
+      "icon": "/icons/just.svg",
       "tags": [
         "软件",
         "windows",
@@ -1517,7 +1568,7 @@
     {
       "id": "eza",
       "name": "eza",
-      "desc": "",
+      "desc": "现代化的 ls 替代工具，支持图标、颜色、Git 状态和树形列表",
       "tags": [
         "软件",
         "windows",
@@ -1536,7 +1587,8 @@
     {
       "id": "bat",
       "name": "bat",
-      "desc": "",
+      "desc": "带语法高亮和行号的 cat 替代工具，支持分页与 Git 集成",
+      "icon": "/icons/bat.svg",
       "tags": [
         "软件",
         "windows",
@@ -1555,7 +1607,7 @@
     {
       "id": "filee",
       "name": "filee",
-      "desc": "",
+      "desc": "开源离线文件转换工具，拖拽文件即可转换 300+ 种格式",
       "tags": [
         "软件",
         "windows",
@@ -1574,7 +1626,8 @@
     {
       "id": "weasel",
       "name": "小狼毫 (Weasel)",
-      "desc": "Rime 输入法",
+      "desc": "Windows 下的 Rime 输入法前端，支持小狼毫词库与自定义方案",
+      "icon": "/icons/weasel.svg",
       "tags": [
         "软件",
         "windows",
@@ -1592,7 +1645,7 @@
     {
       "id": "cherry-studio",
       "name": "Cherry Studio",
-      "desc": "",
+      "desc": "多模型 AI 客户端，支持接入云端与本地大模型进行对话",
       "tags": [
         "软件",
         "windows",
@@ -1610,7 +1663,8 @@
     {
       "id": "ollama",
       "name": "Ollama",
-      "desc": "",
+      "desc": "本地运行和管理大语言模型的工具，提供简单命令行与 API",
+      "icon": "/icons/ollama.svg",
       "tags": [
         "软件",
         "windows",
@@ -1628,7 +1682,8 @@
     {
       "id": "qbittorrent-enhanced-edition",
       "name": "qBittorrent Enhanced Edition",
-      "desc": "",
+      "desc": "在原版 qBittorrent 基础上增强的 BT 客户端，支持更多屏蔽与反吸血功能",
+      "icon": "/icons/qbittorrent-enhanced-edition.svg",
       "tags": [
         "软件",
         "windows",
@@ -1646,7 +1701,8 @@
     {
       "id": "foobar2000",
       "name": "foobar2000",
-      "desc": "音乐播放器",
+      "desc": "轻量强大的 Windows 音频播放器，支持丰富插件与自定义界面",
+      "icon": "/icons/foobar2000.svg",
       "tags": [
         "软件",
         "windows",
@@ -1664,7 +1720,7 @@
     {
       "id": "foobar2000-encoder-pack",
       "name": "foobar2000 Encoder Pack",
-      "desc": "编码器扩展",
+      "desc": "foobar2000 的编码器扩展包，用于转录为 MP3、FLAC、AAC 等格式",
       "tags": [
         "软件",
         "windows",
@@ -1682,7 +1738,8 @@
     {
       "id": "vlc",
       "name": "VLC",
-      "desc": "视频播放器",
+      "desc": "开源跨平台多媒体播放器，几乎支持所有音视频格式",
+      "icon": "/icons/vlc.svg",
       "tags": [
         "软件",
         "windows",
@@ -1700,7 +1757,7 @@
     {
       "id": "potplayer",
       "name": "PotPlayer",
-      "desc": "视频播放器",
+      "desc": "功能丰富的 Windows 视频播放器，支持硬件加速和字幕",
       "tags": [
         "软件",
         "windows",
@@ -1718,7 +1775,7 @@
     {
       "id": "feishin",
       "name": "Feishin",
-      "desc": "",
+      "desc": "开源桌面音乐播放器，支持连接 Navidrome、Jellyfin 等自托管音乐服务",
       "tags": [
         "软件",
         "windows",
@@ -1736,7 +1793,8 @@
     {
       "id": "picard",
       "name": "Picard",
-      "desc": "",
+      "desc": "MusicBrainz 出品的音乐标签管理器，用于整理和补全音频元数据",
+      "icon": "/icons/picard.svg",
       "tags": [
         "软件",
         "windows",
@@ -1754,7 +1812,7 @@
     {
       "id": "mp3tag",
       "name": "Mp3Tag",
-      "desc": "",
+      "desc": "Windows 音频标签编辑工具，支持批量修改 MP3、FLAC 等文件信息",
       "tags": [
         "软件",
         "windows",
@@ -1772,7 +1830,7 @@
     {
       "id": "windhawk",
       "name": "Windhawk",
-      "desc": "",
+      "desc": "Windows 系统界面定制工具，通过模块化插件修改系统外观与行为",
       "tags": [
         "软件",
         "windows",
@@ -1790,7 +1848,7 @@
     {
       "id": "exiftool",
       "name": "ExifTool",
-      "desc": "",
+      "desc": "命令行元数据读写工具，支持查看和编辑图片、音视频等文件 EXIF 信息",
       "tags": [
         "软件",
         "windows",
@@ -1808,7 +1866,7 @@
     {
       "id": "ripgrep",
       "name": "ripgrep",
-      "desc": "从文末散落命令导入，待整理",
+      "desc": "高速递归文本搜索工具，默认忽略 .gitignore，常用作 grep 的替代",
       "tags": [
         "软件",
         "windows",
@@ -1826,7 +1884,7 @@
     {
       "id": "fd",
       "name": "fd",
-      "desc": "从文末散落命令导入，待整理",
+      "desc": "简单快速的 find 替代工具，支持正则搜索和并行查找",
       "tags": [
         "软件",
         "windows",
@@ -1844,7 +1902,7 @@
     {
       "id": "fzf",
       "name": "fzf",
-      "desc": "从文末散落命令导入，待整理",
+      "desc": "通用命令行模糊查找工具，可用于文件、历史命令和列表筛选",
       "tags": [
         "软件",
         "windows",
@@ -1862,7 +1920,7 @@
     {
       "id": "zoxide",
       "name": "zoxide",
-      "desc": "从文末散落命令导入，待整理",
+      "desc": "智能 cd 替代工具，记录访问频率以快速跳转到常用目录",
       "tags": [
         "软件",
         "windows",
@@ -1880,7 +1938,7 @@
     {
       "id": "sumatrapdf",
       "name": "SumatraPDF",
-      "desc": "从文末散落命令导入，待整理",
+      "desc": "轻量快速的 PDF/电子书阅读器，启动快，支持多种电子书格式",
       "tags": [
         "软件",
         "windows",
@@ -1898,7 +1956,8 @@
     {
       "id": "anki",
       "name": "Anki",
-      "desc": "",
+      "desc": "基于间隔重复的记忆卡片软件，适合背单词和学习知识",
+      "icon": "/icons/anki.svg",
       "tags": [
         "软件",
         "windows",
