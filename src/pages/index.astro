@@ -1,25 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import AlphabetIndex from '../components/AlphabetIndex.astro';
 import ItemCard from '../components/ItemCard.astro';
-import SortSelect from '../components/SortSelect.astro';
 import { buildTagGroups, getItems } from '../lib/data';
+import { indexLetters, sortItemsByName } from '../lib/letters';
 
 const items = getItems();
 const tagGroups = buildTagGroups(items);
+const sortedItems = sortItemsByName(items);
+const letters = indexLetters(items);
 ---
 
 <Base>
-  <section class="hero hero-row">
-    <div>
-      <h1>软件清单</h1>
-      <p>
-        共 {items.length} 个条目 · {tagGroups.length} 个标签。点击标签可查看同标签下的全部条目，按 Ctrl+K 可快速搜索。
-      </p>
-    </div>
-    <SortSelect />
+  <section class="hero">
+    <h1>软件清单</h1>
+    <p>
+      共 {items.length} 个条目 · {tagGroups.length} 个标签。点击标签可查看同标签下的全部条目，按 Ctrl+K 可快速搜索。
+    </p>
   </section>
 
-  <div class="item-grid" data-item-grid>
-    {items.map((item) => <ItemCard item={item} />)}
+  <div class="content-with-index">
+    <AlphabetIndex letters={letters} />
+    <div class="item-grid" data-item-grid>
+      {sortedItems.map((item) => <ItemCard item={item} />)}
+    </div>
   </div>
 </Base>

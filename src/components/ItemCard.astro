@@ -3,6 +3,7 @@ import { codeToHtml } from 'shiki';
 import type { Item } from '../schema';
 import { codeTheme } from '../lib/code-theme';
 import { osLabels } from '../lib/labels';
+import { letterOfName } from '../lib/letters';
 import { logoHue, logoText } from '../lib/logo';
 import { tagSlug } from '../lib/normalize';
 
@@ -50,6 +51,7 @@ const searchText = [
 const fieldEntries = Object.entries(item.fields);
 const monogram = logoText(item.name);
 const hue = logoHue(item.id || item.name);
+const letter = letterOfName(item.name);
 const icon = item.icon?.trim() ?? '';
 
 type Command = (typeof item.commands)[number];
@@ -90,6 +92,7 @@ await Promise.all(
   data-item-card
   data-item-id={item.id}
   data-name={item.name}
+  data-letter={letter}
   data-tags={JSON.stringify(item.tags)}
   data-search={searchText}
 >

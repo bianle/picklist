@@ -1508,6 +1508,30 @@
       "fields": {}
     },
     {
+      "id": "rayburst",
+      "name": "Rayburst",
+      "desc": "开源下载管理器，基于 Aria2 Next 引擎，支持 HTTP、BT 与磁力链接下载",
+      "icon": "/icons/rayburst.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "下载"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id AnInsomniacy.Rayburst"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AnInsomniacy/rayburst"
+        }
+      ],
+      "fields": {}
+    },
+    {
       "id": "rclone",
       "name": "Rclone",
       "desc": "命令行云存储同步工具，支持 70 多种云盘和对象存储服务",

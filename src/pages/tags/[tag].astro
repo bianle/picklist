@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AlphabetIndex from '../../components/AlphabetIndex.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import SortSelect from '../../components/SortSelect.astro';
 import { buildTagGroups, getItems, type TagGroup } from '../../lib/data';
+import { indexLetters, sortItemsByName } from '../../lib/letters';
 
 interface Props {
   group: TagGroup;
@@ -16,6 +17,8 @@ export function getStaticPaths() {
 }
 
 const { group } = Astro.props;
+const sortedItems = sortItemsByName(group.items);
+const letters = indexLetters(group.items);
 ---
 
 <Base title={`#${group.tag} · Picklist`} description={`标签「${group.tag}」下的 ${group.items.length} 个条目`}>
@@ -25,15 +28,15 @@ const { group } = Astro.props;
     <span>#{group.tag}</span>
   </nav>
 
-  <section class="hero hero-row">
-    <div>
-      <h1>#{group.tag}</h1>
-      <p>{group.items.length} 个条目</p>
-    </div>
-    <SortSelect />
+  <section class="hero">
+    <h1>#{group.tag}</h1>
+    <p>{group.items.length} 个条目</p>
   </section>
 
-  <div class="item-grid" data-item-grid>
-    {group.items.map((item) => <ItemCard item={item} />)}
+  <div class="content-with-index">
+    <AlphabetIndex letters={letters} />
+    <div class="item-grid" data-item-grid>
+      {sortedItems.map((item) => <ItemCard item={item} />)}
+    </div>
   </div>
 </Base>

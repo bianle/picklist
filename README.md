@@ -97,7 +97,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 
 ## 站点交互
 
-- **排序**：首页和标签页右上角的胶囊按钮支持默认顺序、名称升序、名称降序，偏好保存在浏览器 `localStorage`。
+- **首字母索引**：条目固定按名称升序排列，右侧显示 A–Z 字母索引（中文按拼音首字母），点击可跳转到对应分组，移动端变为顶部横向索引。
 - **标签跳转**：卡片上的标签可点进对应标签页。
 - **平台 Tab**：单平台条目直接显示命令；多平台条目按平台分 Tab，支持鼠标点击和方向键切换。
 - **命令高亮**：构建时用 Shiki 的 Bash 语法高亮命令，无客户端运行时开销。
@@ -133,17 +133,18 @@ src/schema.ts                   Zod schema（表单接口与站点共用）
 src/lib/data.ts                 读取 + 校验 items.json、生成标签分组
 src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
 src/lib/logo.ts                 字母 Logo 文本与暖色色相生成
+src/lib/letters.ts              名称排序与拼音首字母计算
 src/lib/code-theme.ts           暖色系 Shiki 命令高亮主题
 src/layouts/Base.astro          站点布局
 src/components/ItemCard.astro   条目卡片
-src/components/SortSelect.astro 排序胶囊按钮
+src/components/AlphabetIndex.astro 首字母索引侧边栏
 src/components/CommandPalette.astro 命令面板结构
 src/pages/index.astro           全部条目
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
 src/scripts/clipboard.ts        剪贴板复制工具
 src/scripts/command-palette.ts  命令面板搜索与执行逻辑
 src/scripts/picklist.ts         卡片命令复制、平台 Tab
-src/scripts/sort.ts             条目排序与本地存储
+src/scripts/alpha-index.ts      首字母索引跳转与滚动高亮
 src/admin/admin.astro           录入后台页面（仅 dev 注入）
 src/admin/client.ts             后台表单逻辑
 src/admin/api/items.ts          GET 读取 / POST 增删改、标签重命名/删除（仅 dev 注入）

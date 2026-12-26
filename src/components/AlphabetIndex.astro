@@ -1,0 +1,28 @@
+---
+interface Props {
+  letters: string[];
+}
+
+const { letters } = Astro.props;
+---
+
+{
+  letters.length > 0 && (
+    <nav class="alpha-index" aria-label="首字母索引" data-alpha-index>
+      {letters.map((letter) => (
+        <button
+          type="button"
+          class="alpha-link"
+          data-alpha-letter={letter}
+          aria-label={`跳转到 ${letter === '#' ? '数字或其他' : letter} 分组`}
+        >
+          {letter}
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+<script>
+  import '../scripts/alpha-index';
+</script>
