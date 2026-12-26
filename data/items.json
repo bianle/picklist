@@ -93,12 +93,25 @@
       "tags": [
         "软件",
         "windows",
+        "linux",
         "工具箱"
       ],
       "commands": [
         {
           "os": "windows",
           "run": "winget install -e --id M2Team.NanaZip"
+        },
+        {
+          "os": "linux",
+          "run": "sudo apt install nanazip"
+        },
+        {
+          "os": "linux",
+          "run": "sudo dnf install nanazip"
+        },
+        {
+          "os": "linux",
+          "run": "sudo pacman -S nanazip"
         }
       ],
       "links": [],
