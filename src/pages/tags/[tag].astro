@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import SortSelect from '../../components/SortSelect.astro';
 import { buildTagGroups, getItems, type TagGroup } from '../../lib/data';
 
 interface Props {
@@ -24,12 +25,15 @@ const { group } = Astro.props;
     <span>#{group.tag}</span>
   </nav>
 
-  <section class="hero">
-    <h1>#{group.tag}</h1>
-    <p>{group.items.length} 个条目</p>
+  <section class="hero hero-row">
+    <div>
+      <h1>#{group.tag}</h1>
+      <p>{group.items.length} 个条目</p>
+    </div>
+    <SortSelect />
   </section>
 
-  <div class="item-grid">
+  <div class="item-grid" data-item-grid>
     {group.items.map((item) => <ItemCard item={item} />)}
   </div>
 </Base>
