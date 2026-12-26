@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getItems } from '../../lib/data';
+import { getResolvedTopics, type ResolvedTopic } from '../../lib/topics';
+
+interface Props {
+  topic: ResolvedTopic;
+}
+
+export function getStaticPaths() {
+  return getResolvedTopics(getItems()).map((topic) => ({
+    params: { id: topic.id },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<Base
+  title={`${topic.name} · Picklist`}
+  description={topic.desc || `专题「${topic.name}」`}
+>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <a href="/topics/">专题</a>
+    <span aria-hidden="true">/</span>
+    <span>{topic.name}</span>
+  </nav>
+
+  <section class="hero">
+    <h1>{topic.name}</h1>
+    {topic.desc && <p>{topic.desc}</p>}
+    <p class="hero-sub">{topic.items.length} 个条目 · 按推荐顺序展示</p>
+  </section>
+
+  <div class="item-grid" data-item-grid>
+    {topic.items.map((item) => <ItemCard item={item} />)}
+  </div>
+</Base>

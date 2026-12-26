@@ -38,3 +38,20 @@ export type Item = z.infer<typeof itemSchema>;
 export type Command = z.infer<typeof commandSchema>;
 export type LinkItem = z.infer<typeof linkSchema>;
 export type PicklistData = z.infer<typeof dataSchema>;
+
+export const topicSchema = z.object({
+  id: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9_-]*$/, '专题 ID 只能包含小写字母、数字、- 和 _'),
+  name: z.string().trim().min(1, '专题名称不能为空'),
+  desc: z.string().trim().default(''),
+  items: z.array(z.string().trim().min(1)).default([]),
+});
+
+export const topicsDataSchema = z.object({
+  version: z.literal(1),
+  topics: z.array(topicSchema),
+});
+
+export type Topic = z.infer<typeof topicSchema>;
+export type TopicsData = z.infer<typeof topicsDataSchema>;

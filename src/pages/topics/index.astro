@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getItems } from '../../lib/data';
+import { getResolvedTopics } from '../../lib/topics';
+
+const topics = getResolvedTopics(getItems());
+---
+
+<Base title="专题 · Picklist" description="按使用场景整理的软件专题清单">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <span>专题</span>
+  </nav>
+
+  <section class="hero">
+    <h1>专题</h1>
+    <p>按使用场景整理的人工精选清单，同一个条目可以出现在多个专题中。</p>
+  </section>
+
+  <div class="topic-grid">
+    {
+      topics.map((topic) => (
+        <a class="topic-card" href={`/topics/${topic.id}/`}>
+          <div class="topic-card-head">
+            <h2>{topic.name}</h2>
+            <span class="topic-count">{topic.items.length} 个条目</span>
+          </div>
+          {topic.desc && <p class="topic-desc">{topic.desc}</p>}
+          <div class="topic-preview">
+            {topic.items.slice(0, 8).map((item) => (
+              <span class="topic-chip">{item.name}</span>
+            ))}
+            {topic.items.length > 8 && (
+              <span class="topic-more">+{topic.items.length - 8}</span>
+            )}
+          </div>
+          <span class="topic-link">查看专题</span>
+        </a>
+      ))
+    }
+  </div>
+</Base>

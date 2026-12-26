@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "new-pc-setup",
+      "name": "新电脑装机清单",
+      "desc": "拿到新 Windows 电脑后，按推荐顺序装好这套基础软件。",
+      "items": [
+        "powertoys",
+        "everything",
+        "nanazip",
+        "ditto",
+        "snipaste",
+        "keepassxc",
+        "localsend",
+        "clash-verge",
+        "chrome",
+        "git",
+        "vs-code",
+        "rayburst"
+      ]
+    },
+    {
+      "id": "dev-environment",
+      "name": "Windows 开发环境搭建",
+      "desc": "从版本控制、编辑器到语言运行时和接口调试工具，搭建完整的 Windows 开发环境。",
+      "items": [
+        "git",
+        "vs-code",
+        "cursor",
+        "powershell",
+        "nvm-for-windows",
+        "go",
+        "corretto-17-jdk",
+        "rustup",
+        "docker-desktop",
+        "bruno",
+        "datagrip",
+        "obsidian"
+      ]
+    },
+    {
+      "id": "terminal-tools",
+      "name": "终端效率工具",
+      "desc": "让 Windows 命令行更好用的一组现代终端与 CLI 工具。",
+      "items": [
+        "powershell",
+        "starship",
+        "wezterm",
+        "fastfetch",
+        "btop4win",
+        "jq",
+        "ripgrep",
+        "fd",
+        "fzf",
+        "zoxide",
+        "bat",
+        "eza"
+      ]
+    }
+  ]
+}

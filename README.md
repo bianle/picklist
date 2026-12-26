@@ -2,7 +2,7 @@
 
 标签驱动的个人清单站：所有内容都是带标签的条目（软件、命令、书、任意东西），本地表单录入到 `data/items.json`，Astro 生成静态页面。
 
-- **站点**：`/` 展示全部条目，支持命令面板快速搜索；`/tags/[tag]` 为每个标签自动生成的聚合页。
+- **站点**：`/` 展示全部条目，支持命令面板快速搜索；`/tags/[tag]` 为每个标签自动生成的聚合页；`/topics/[id]` 为人工精选的专题页，条目只通过 ID 引用。
 - **录入后台**：仅开发环境可用的 `/admin`，表单直接读写 `data/items.json`，构建产物不包含后台和写接口。
 - **数据**：一个扁平的 `items` 数组，没有“页面/清单”层级；条目的 `tags` 是唯一的组织维度。
 
@@ -78,6 +78,26 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 - `tags`、`commands`、`links`、`fields` 都可以为空；非软件条目用 `fields` 扩展任意键值即可。
 - 构建时 `src/lib/data.ts` 读取并用 Zod 校验；JSON 不合法会直接让构建失败并给出字段路径。
 
+`data/topics.json`：
+
+```json
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "new-pc-setup",
+      "name": "新电脑装机清单",
+      "desc": "专题说明",
+      "items": ["git", "vs-code", "chrome"]
+    }
+  ]
+}
+```
+
+- 专题条目的 `items` 只保存 item 的 `id`，同一个条目可以被多个专题引用
+- 构建时按 ID 解析并校验引用，缺少条目或专题 ID 重复会直接让构建失败
+- 专题内按 `items` 数组顺序展示，同一专题内重复 ID 会自动去重
+
 ## 图标
 
 - 未配置 `icon` 时由 `src/lib/logo.ts` 按名称生成暖色系字母 Logo。
@@ -127,10 +147,12 @@ D:\bl\notebook\3 开发笔记\windows\windows软件\winget常用软件.md
 
 ```
 data/items.json                 所有条目（唯一数据源）
+data/topics.json                专题列表（只引用条目 ID）
 public/icons/                   本地软件图标（主要来自 Simple Icons）
 scripts/import-winget.mjs       一次性导入脚本
 src/schema.ts                   Zod schema（表单接口与站点共用）
 src/lib/data.ts                 读取 + 校验 items.json、生成标签分组
+src/lib/topics.ts               读取 + 校验 topics.json、解析专题条目引用
 src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
 src/lib/logo.ts                 字母 Logo 文本与暖色色相生成
 src/lib/letters.ts              名称排序与拼音首字母计算
@@ -141,6 +163,8 @@ src/components/AlphabetIndex.astro 首字母索引侧边栏
 src/components/CommandPalette.astro 命令面板结构
 src/pages/index.astro           全部条目
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
+src/pages/topics/index.astro    专题列表页
+src/pages/topics/[id].astro     专题详情页（每个专题一个静态页）
 src/scripts/clipboard.ts        剪贴板复制工具
 src/scripts/command-palette.ts  命令面板搜索与执行逻辑
 src/scripts/picklist.ts         卡片命令复制、平台 Tab

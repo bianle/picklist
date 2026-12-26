@@ -23,6 +23,7 @@
       "id": "clash-verge",
       "name": "Clash Verge",
       "desc": "基于 Clash 内核的 Windows 代理客户端，支持规则与订阅管理",
+      "icon": "/icons/clash-verge.png",
       "tags": [
         "软件",
         "windows",
@@ -205,6 +206,7 @@
       "id": "btop4win",
       "name": "btop4win",
       "desc": "Windows 下的终端系统资源监控工具，可视化显示 CPU、内存与网络",
+      "icon": "/icons/btop4win.svg",
       "tags": [
         "软件",
         "windows",
@@ -1453,6 +1455,7 @@
       "id": "antigravity",
       "name": "Antigravity",
       "desc": "Google 推出的 AI 优先编程平台，提供独立 IDE 与多编辑器 Agent 扩展",
+      "icon": "/icons/antigravity.svg",
       "tags": [
         "软件",
         "windows",
@@ -1672,6 +1675,7 @@
       "id": "cherry-studio",
       "name": "Cherry Studio",
       "desc": "多模型 AI 客户端，支持接入云端与本地大模型进行对话",
+      "icon": "/icons/cherry-studio.svg",
       "tags": [
         "软件",
         "windows",
