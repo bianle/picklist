@@ -503,6 +503,7 @@
       "id": "vs-code",
       "name": "VS Code",
       "desc": "微软开源代码编辑器，支持多语言、扩展市场与远程开发",
+      "icon": "/icons/vs-code.svg",
       "tags": [
         "软件",
         "windows",
@@ -1216,6 +1217,7 @@
       "id": "winscp",
       "name": "WinSCP",
       "desc": "Windows 下的 SFTP/SCP/FTP 文件传输客户端，支持目录同步与脚本",
+      "icon": "/icons/winscp.png",
       "tags": [
         "软件",
         "windows",
@@ -1831,6 +1833,7 @@
       "id": "windhawk",
       "name": "Windhawk",
       "desc": "Windows 系统界面定制工具，通过模块化插件修改系统外观与行为",
+      "icon": "/icons/windhawk.svg",
       "tags": [
         "软件",
         "windows",
@@ -1921,6 +1924,7 @@
       "id": "zoxide",
       "name": "zoxide",
       "desc": "智能 cd 替代工具，记录访问频率以快速跳转到常用目录",
+      "icon": "/icons/zoxide.svg",
       "tags": [
         "软件",
         "windows",
