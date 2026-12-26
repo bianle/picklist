@@ -1,22 +1,22 @@
 :root {
   color-scheme: light dark;
-  --bg: #f5f6f8;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #eef0f3;
-  --text: #1a1d21;
-  --text-muted: #667085;
-  --border: #e2e5ea;
-  --border-strong: #cfd4dc;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #e8f0fe;
-  --accent-text: #1d4ed8;
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
-  --code-bg: #f1f3f6;
-  --code-text: #24292f;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-md: 0 10px 30px rgba(16, 24, 40, 0.14);
+  --bg: #f8f4ee;
+  --bg-elevated: #fffdf9;
+  --bg-subtle: #f0eae1;
+  --text: #2b241e;
+  --text-muted: #75695d;
+  --border: #e7dfd4;
+  --border-strong: #d5c9ba;
+  --accent: #c2592e;
+  --accent-hover: #a84822;
+  --accent-soft: #f7e7dc;
+  --accent-text: #a84822;
+  --danger: #c0392b;
+  --danger-soft: #fbe5e1;
+  --code-bg: #f3ede4;
+  --code-text: #3a3027;
+  --shadow-sm: 0 1px 2px rgba(74, 52, 35, 0.07);
+  --shadow-md: 0 10px 30px rgba(74, 52, 35, 0.16);
   --radius: 12px;
   --radius-sm: 8px;
   --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -25,22 +25,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1116;
-    --bg-elevated: #161a21;
-    --bg-subtle: #1d232c;
-    --text: #e6e9ee;
-    --text-muted: #93a0b4;
-    --border: #262d38;
-    --border-strong: #374151;
-    --accent: #5b8def;
-    --accent-hover: #7aa2f5;
-    --accent-soft: rgba(91, 141, 239, 0.16);
-    --accent-text: #8ab4ff;
-    --danger: #f87171;
+    --bg: #1a1613;
+    --bg-elevated: #231e19;
+    --bg-subtle: #2c251f;
+    --text: #f0e8de;
+    --text-muted: #b3a595;
+    --border: #3a3028;
+    --border-strong: #4d4034;
+    --accent: #c2693b;
+    --accent-hover: #d47b4d;
+    --accent-soft: rgba(220, 140, 90, 0.18);
+    --accent-text: #f0ab7f;
+    --danger: #f28b82;
     --danger-soft: rgba(248, 113, 113, 0.14);
-    --code-bg: #1b212b;
-    --code-text: #d7dee8;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --code-bg: #2a231d;
+    --code-text: #e8ddd1;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
     --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
   }
 }
@@ -295,24 +295,10 @@ main.container {
   border-color: var(--border-strong);
 }
 
-.item-card.is-selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
 .item-head {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-}
-
-.item-check {
-  flex: none;
-  width: 17px;
-  height: 17px;
-  margin: 4px 0 0;
-  accent-color: var(--accent);
-  cursor: pointer;
 }
 
 .item-title-wrap {
@@ -550,144 +536,8 @@ main.container {
   color: var(--text-muted);
 }
 
-/* ---------- 底部选择栏 ---------- */
-
-body.has-pickbar main.container {
-  padding-bottom: 104px;
-}
-
-.pickbar {
-  position: fixed;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px 8px 18px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-md);
-  white-space: nowrap;
-  max-width: calc(100vw - 24px);
-}
-
-.pickbar-text {
-  font-size: 13.5px;
-  color: var(--text-muted);
-}
-
-.pickbar-text strong {
-  color: var(--text);
-}
-
-/* ---------- 脚本弹窗 ---------- */
-
-.pick-dialog {
-  width: 100%;
-  max-width: min(720px, calc(100vw - 24px));
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-}
-
-.pick-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(2px);
-}
-
-.dialog-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: var(--shadow-md);
-}
-
-.dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.dialog-head h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.dialog-hint {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.field-inline {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13.5px;
-  color: var(--text-muted);
-}
-
-.field-inline select {
-  height: 32px;
-  padding: 0 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text);
-}
-
-.script-output {
-  width: 100%;
-  min-height: 220px;
-  resize: vertical;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--code-bg);
-  color: var(--code-text);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.55;
-  white-space: pre;
-}
-
-.script-output:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.dialog-empty {
-  margin: 0;
-  padding: 18px;
-  border-radius: 10px;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  font-size: 13.5px;
-  text-align: center;
-}
-
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 @media (max-width: 640px) {
   .item-grid {
     grid-template-columns: 1fr;
-  }
-
-  .pickbar {
-    padding-left: 16px;
   }
 }

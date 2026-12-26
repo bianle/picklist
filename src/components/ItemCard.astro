@@ -32,12 +32,6 @@ const fieldEntries = Object.entries(item.fields);
   data-search={searchText}
 >
   <div class="item-head">
-    <input
-      type="checkbox"
-      class="item-check"
-      data-item-id={item.id}
-      aria-label={`选择 ${item.name}`}
-    />
     <div class="item-title-wrap">
       <h2 class="item-name">{item.name}</h2>
       {item.desc && <p class="item-desc">{item.desc}</p>}

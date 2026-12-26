@@ -2,7 +2,7 @@
 
 标签驱动的个人清单站：所有内容都是带标签的条目（软件、命令、书、任意东西），本地表单录入到 `data/items.json`，Astro 生成静态页面。
 
-- **站点**：`/` 展示全部条目，支持搜索、多标签 AND 筛选、勾选条目并合并生成安装脚本；`/tags/[tag]` 为每个标签自动生成的聚合页。
+- **站点**：`/` 展示全部条目，支持搜索、多标签 AND 筛选；`/tags/[tag]` 为每个标签自动生成的聚合页。
 - **录入后台**：仅开发环境可用的 `/admin`，表单直接读写 `data/items.json`，构建产物不包含后台和写接口。
 - **数据**：一个扁平的 `items` 数组，没有“页面/清单”层级；条目的 `tags` 是唯一的组织维度。
 
@@ -73,14 +73,12 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 - `version`：固定为 `1`。
 - `os` 取值：`windows` / `linux` / `macos` / `other`。
 - `tags`、`commands`、`links`、`fields` 都可以为空；非软件条目用 `fields` 扩展任意键值即可。
-- 非软件条目的“勾选”含义由使用者自己决定（比如已读/待办），勾选状态只保存在浏览器 `localStorage`（key：`picklist:selected:v1`），不写回 JSON。
 - 构建时 `src/lib/data.ts` 读取并用 Zod 校验；JSON 不合法会直接让构建失败并给出字段路径。
 
 ## 站点交互
 
 - **筛选**：搜索框匹配名称、描述、标签、命令、链接、自定义字段；顶部标签为多选 AND 筛选；卡片上的标签可点进对应标签页。
-- **勾选**：卡片复选框，刷新后保留；底部栏显示已选数量。
-- **复制**：每条命令可单独复制；“生成安装脚本”按所选条目 + 平台生成带 `# 名称` 注释的脚本，每条命令之间空一行，可复制或下载（Windows 为 `.ps1` 并带 UTF-8 BOM，Linux/macOS 为 `.sh`，全部平台为 `.txt`）。
+- **复制**：每条命令可单独复制。
 
 ## 从 winget 笔记导入
 
@@ -109,12 +107,11 @@ scripts/import-winget.mjs       一次性导入脚本
 src/schema.ts                   Zod schema（表单接口与站点共用）
 src/lib/data.ts                 读取 + 校验 items.json、生成标签分组
 src/lib/normalize.ts            标签规范化、ID 生成、标签 URL slug
-src/layouts/Base.astro          站点布局（嵌入前端生成脚本所需的轻量数据）
+src/layouts/Base.astro          站点布局
 src/components/ItemCard.astro   条目卡片
-src/components/PickBar.astro    底部选择栏 + 脚本弹窗
 src/pages/index.astro           全部条目 + 搜索/标签筛选
 src/pages/tags/[tag].astro      标签聚合页（每个标签一个静态页）
-src/scripts/picklist.ts         勾选、本地存储、复制、脚本生成/下载
+src/scripts/picklist.ts         复制命令
 src/scripts/filter.ts           首页搜索与标签筛选
 src/admin/admin.astro           录入后台页面（仅 dev 注入）
 src/admin/client.ts             后台表单逻辑
