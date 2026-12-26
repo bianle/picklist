@@ -1,5 +1,7 @@
 ---
+import { codeToHtml } from 'shiki';
 import type { Item } from '../schema';
+import { codeTheme } from '../lib/code-theme';
 import { osLabels } from '../lib/labels';
 import { tagSlug } from '../lib/normalize';
 
@@ -33,6 +35,26 @@ for (const cmd of item.commands) {
   }
   group.commands.push(cmd);
 }
+
+function langForOs(os: string): string {
+  // PowerShell 语法对外部包管理命令（winget/choco/scoop 等）着色很弱，统一按 shell 语法高亮
+  if (os === 'windows' || os === 'linux' || os === 'macos') return 'bash';
+  return 'plaintext';
+}
+
+const highlightedHtml = new Map<string, string>();
+await Promise.all(
+  item.commands.map(async (cmd) => {
+    const key = `${cmd.os}\u0000${cmd.run}`;
+    if (highlightedHtml.has(key)) return;
+    const html = await codeToHtml(cmd.run, {
+      lang: langForOs(cmd.os),
+      theme: codeTheme,
+      structure: 'inline',
+    });
+    highlightedHtml.set(key, html);
+  }),
+);
 ---
 
 <article
@@ -82,7 +104,9 @@ for (const cmd of item.commands) {
           >
             {group.commands.map((cmd) => (
               <div class="command-row">
-                <code class="command-text">{cmd.run}</code>
+                <code
+                  class="command-text"
+                  set:html={highlightedHtml.get(`${cmd.os}\u0000${cmd.run}`)}></code>
                 <button
                   type="button"
                   class="copy-btn"
