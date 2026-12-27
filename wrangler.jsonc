@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers 静态资源部署配置（Workers Builds 默认执行 npx wrangler deploy）
+  "name": "picklist",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
