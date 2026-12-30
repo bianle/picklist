@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
     '/',
     '/topics/',
     ...topics.map((topic) => `/topics/${topic.id}/`),
+    ...items.map((item) => `/items/${item.id}/`),
     ...tagGroups.map(({ slug }) => `/tags/${slug}/`),
   ];
 

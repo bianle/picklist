@@ -1059,3 +1059,148 @@ main.container {
     height: 26px;
   }
 }
+
+/* ---------- 条目详情页 ---------- */
+
+.item-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.item-name a:hover {
+  color: var(--accent-text);
+}
+
+.item-detail {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.detail-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+.detail-logo.has-icon .item-logo-img {
+  padding: 9px;
+}
+
+.detail-title h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.detail-desc {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.detail-desc a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+  text-underline-offset: 2px;
+}
+
+.detail-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-section h2,
+.detail-related h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.detail-section .item-commands {
+  margin-top: 4px;
+}
+
+.detail-section .command-text {
+  font-size: 13.5px;
+}
+
+.detail-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-links a {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.detail-links a:hover {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: transparent;
+  text-decoration: none;
+}
+
+.detail-fields {
+  margin-top: 0;
+  font-size: 13.5px;
+}
+
+.detail-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.detail-topics .topic-chip {
+  font-size: 12.5px;
+  padding: 3px 11px;
+}
+
+.detail-related {
+  margin-top: 26px;
+}
+
+@media (max-width: 720px) {
+  .item-detail {
+    padding: 18px 16px;
+  }
+
+  .detail-head {
+    gap: 12px;
+  }
+
+  .detail-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,309 @@
+---
+import { codeToHtml } from 'shiki';
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getItems, META_TAGS } from '../../lib/data';
+import { getResolvedTopics } from '../../lib/topics';
+import { codeTheme } from '../../lib/code-theme';
+import { osLabels } from '../../lib/labels';
+import { logoHue, logoText } from '../../lib/logo';
+import { tagSlug } from '../../lib/normalize';
+import type { Item } from '../../schema';
+
+interface Props {
+  item: Item;
+}
+
+export function getStaticPaths() {
+  return getItems().map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const allItems = getItems();
+
+type DescPart = { type: 'text'; text: string } | { type: 'link'; text: string; url: string };
+
+const descParts: DescPart[] = [];
+if (item.desc) {
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  let lastIndex = 0;
+  for (const match of item.desc.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) descParts.push({ type: 'text', text: item.desc.slice(lastIndex, index) });
+    descParts.push({ type: 'link', text: match[1] ?? '', url: match[2] ?? '' });
+    lastIndex = index + match[0].length;
+  }
+  if (lastIndex < item.desc.length) descParts.push({ type: 'text', text: item.desc.slice(lastIndex) });
+}
+
+const plainDesc = item.desc.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1 $2').trim();
+const metaDescription = (plainDesc || `${item.name} 的详细信息与安装命令`).slice(0, 155);
+
+const monogram = logoText(item.name);
+const hue = logoHue(item.id || item.name);
+const icon = item.icon?.trim() ?? '';
+const fieldEntries = Object.entries(item.fields);
+
+type Command = (typeof item.commands)[number];
+const osGroups: { os: string; label: string; commands: Command[] }[] = [];
+for (const cmd of item.commands) {
+  let group = osGroups.find((g) => g.os === cmd.os);
+  if (!group) {
+    group = { os: cmd.os, label: osLabels[cmd.os] ?? cmd.os, commands: [] };
+    osGroups.push(group);
+  }
+  group.commands.push(cmd);
+}
+
+function langForOs(os: string): string {
+  if (os === 'windows' || os === 'linux' || os === 'macos') return 'bash';
+  return 'plaintext';
+}
+
+const highlightedHtml = new Map<string, string>();
+await Promise.all(
+  item.commands.map(async (cmd) => {
+    const key = `${cmd.os}\u0000${cmd.run}`;
+    if (highlightedHtml.has(key)) return;
+    const html = await codeToHtml(cmd.run, {
+      lang: langForOs(cmd.os),
+      theme: codeTheme,
+      structure: 'inline',
+    });
+    highlightedHtml.set(key, html);
+  }),
+);
+
+// 相关条目：按共同标签数（忽略「软件」「windows」这类元标签）排序
+const myTags = item.tags.filter((tag) => !META_TAGS.has(tag));
+const related = allItems
+  .filter((other) => other.id !== item.id)
+  .map((other) => ({
+    item: other,
+    score: other.tags.filter((tag) => myTags.includes(tag)).length,
+  }))
+  .filter((entry) => entry.score > 0)
+  .sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, 'zh'))
+  .slice(0, 6)
+  .map((entry) => entry.item);
+
+const topics = getResolvedTopics(allItems).filter((topic) =>
+  topic.items.some((topicItem) => topicItem.id === item.id),
+);
+
+const siteUrl = 'https://list.bianle.me';
+const pageUrl = `${siteUrl}/items/${item.id}/`;
+// JSON-LD 中避免出现裸的 </script>
+const jsonLd = JSON.stringify(
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '全部条目', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: item.name, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: item.name,
+        description: plainDesc || item.name,
+        url: pageUrl,
+        applicationCategory: myTags[0] ?? 'DeveloperApplication',
+        operatingSystem: osGroups.map((group) => group.label).join(', ') || 'Any',
+      },
+    ],
+  },
+).replace(/</g, '\\u003c');
+---
+
+<Base title={`${item.name} · Picklist`} description={metaDescription}>
+  <script type="application/ld+json" slot="head" set:html={jsonLd} />
+
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <span>{item.name}</span>
+  </nav>
+
+  <article class="item-detail" data-item-id={item.id}>
+    <header class="detail-head">
+      <span class:list={['item-logo', 'detail-logo', icon && 'has-icon']} style={`--logo-h: ${hue}`} aria-hidden="true">
+        {icon && <img class="item-logo-img" src={icon} alt="" decoding="async" />}
+        <span class="item-logo-text">{monogram}</span>
+      </span>
+      <div class="detail-title">
+        <h1>{item.name}</h1>
+        {
+          descParts.length > 0 && (
+            <p class="detail-desc">
+              {descParts.map((part) =>
+                part.type === 'link' ? (
+                  <a href={part.url} target="_blank" rel="noopener noreferrer">
+                    {part.text}
+                  </a>
+                ) : (
+                  part.text
+                ),
+              )}
+            </p>
+          )
+        }
+        {
+          item.tags.length > 0 && (
+            <div class="item-tags">
+              {item.tags.map((tag) => (
+                <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                  {tag}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      item.commands.length > 0 && (
+        <section class="detail-section">
+          <h2>安装 / 使用命令</h2>
+          <div class="item-commands">
+            {osGroups.length > 1 && (
+              <div class="cmd-tabs" role="tablist" aria-label={`${item.name} 的平台`}>
+                {osGroups.map((group, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['cmd-tab', index === 0 && 'is-active']}
+                    id={`cmd-tab-${item.id}-${group.os}`}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    aria-controls={`cmd-panel-${item.id}-${group.os}`}
+                    tabindex={index === 0 ? 0 : -1}
+                    data-cmd-tab={group.os}
+                  >
+                    {group.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {osGroups.map((group, index) => (
+              <div
+                class:list={['cmd-panel', `cmd-panel-${group.os}`]}
+                id={`cmd-panel-${item.id}-${group.os}`}
+                role={osGroups.length > 1 ? 'tabpanel' : undefined}
+                aria-labelledby={osGroups.length > 1 ? `cmd-tab-${item.id}-${group.os}` : undefined}
+                data-cmd-panel={group.os}
+                hidden={osGroups.length > 1 && index !== 0}
+              >
+                {group.commands.map((cmd) => (
+                  <div class="command-row">
+                    <code
+                      class="command-text"
+                      set:html={highlightedHtml.get(`${cmd.os}\u0000${cmd.run}`)}
+                    ></code>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      data-copy={cmd.run}
+                      aria-label={`复制 ${item.name} 的安装命令`}
+                      title="复制"
+                    >
+                      <svg
+                        class="copy-btn-icon copy-icon-copy"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                      </svg>
+                      <svg
+                        class="copy-btn-icon copy-icon-done"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 4 4 10-10"></path>
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      item.links.length > 0 && (
+        <section class="detail-section">
+          <h2>相关链接</h2>
+          <ul class="detail-links">
+            {item.links.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label || link.url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      fieldEntries.length > 0 && (
+        <section class="detail-section">
+          <h2>信息</h2>
+          <dl class="item-fields detail-fields">
+            {fieldEntries.map(([key, value]) => (
+              <>
+                <dt>{key}</dt>
+                <dd>{String(value)}</dd>
+              </>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      topics.length > 0 && (
+        <section class="detail-section">
+          <h2>出现在专题</h2>
+          <div class="detail-topics">
+            {topics.map((topic) => (
+              <a class="topic-chip" href={`/topics/${topic.id}/`}>
+                {topic.name}
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="detail-related">
+        <h2>相关条目</h2>
+        <div class="item-grid">
+          {related.map((other) => <ItemCard item={other} />)}
+        </div>
+      </section>
+    )
+  }
+</Base>

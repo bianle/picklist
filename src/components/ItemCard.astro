@@ -106,7 +106,7 @@ await Promise.all(
       <span class="item-logo-text">{monogram}</span>
     </span>
     <div class="item-title-row">
-      <h2 class="item-name">{item.name}</h2>
+      <h2 class="item-name"><a href={`/items/${item.id}/`}>{item.name}</a></h2>
       {
         item.links.length > 0 && (
           <div class="item-links">
