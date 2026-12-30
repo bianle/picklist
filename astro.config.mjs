@@ -18,6 +18,8 @@ function devAdmin() {
 }
 
 export default defineConfig({
+  // 站点正式地址：用于 canonical、OG 和 sitemap 的绝对链接
+  site: 'https://list.bianle.me',
   server: { host: '127.0.0.1', port: 4321 },
   // 关闭开发工具条，避免遮挡页面底部的选择栏
   devToolbar: { enabled: false },

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AlphabetIndex from '../../components/AlphabetIndex.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { buildTagGroups, getItems, type TagGroup } from '../../lib/data';
+import { buildTagGroups, getItems, META_TAGS, type TagGroup } from '../../lib/data';
 import { indexLetters, sortItemsByName } from '../../lib/letters';
 
 interface Props {
@@ -19,9 +19,14 @@ export function getStaticPaths() {
 const { group } = Astro.props;
 const sortedItems = sortItemsByName(group.items);
 const letters = indexLetters(group.items);
+const isMetaTag = META_TAGS.has(group.tag);
 ---
 
-<Base title={`#${group.tag} · Picklist`} description={`标签「${group.tag}」下的 ${group.items.length} 个条目`}>
+<Base
+  title={`#${group.tag} · Picklist`}
+  description={`标签「${group.tag}」下的 ${group.items.length} 个条目`}
+  noindex={isMetaTag}
+>
   <nav class="breadcrumb" aria-label="面包屑">
     <a href="/">全部条目</a>
     <span aria-hidden="true">/</span>

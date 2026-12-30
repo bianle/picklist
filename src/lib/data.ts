@@ -43,6 +43,12 @@ export function getItems(): Item[] {
   return parsed.data.items;
 }
 
+/**
+ * 仅用于描述「这是什么条目」的元标签：几乎每个条目都带。
+ * 对应的标签页与首页内容重复，不进入 sitemap、不收录、也不出现在命令面板的标签建议里。
+ */
+export const META_TAGS = new Set(['软件', 'windows']);
+
 export interface TagGroup {
   tag: string;
   slug: string;

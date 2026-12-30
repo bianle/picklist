@@ -1,20 +1,26 @@
 ---
 import '../styles/global.css';
 import CommandPalette from '../components/CommandPalette.astro';
-import { buildTagGroups, getItems } from '../lib/data';
+import { buildTagGroups, getItems, META_TAGS } from '../lib/data';
 
 interface Props {
   title?: string;
   description?: string;
+  /** 内容与首页重复的页面（如「软件」「windows」元标签页）标记为不收录 */
+  noindex?: boolean;
 }
 
 const {
   title = 'Picklist · 软件清单',
   description = '标签化清单：软件、命令和其他条目，可筛选与复制命令。',
+  noindex = false,
 } = Astro.props;
 
 const items = getItems();
 const tagGroups = buildTagGroups(items);
+const site = Astro.site ?? new URL('https://list.bianle.me');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.png', site).href;
 const paletteData = JSON.stringify({
   items: items.map(({ id, name, desc, tags, commands, links }) => ({
     id,
@@ -24,11 +30,13 @@ const paletteData = JSON.stringify({
     commands,
     links,
   })),
-  tags: tagGroups.map(({ tag, slug, items: tagItems }) => ({
-    tag,
-    slug,
-    count: tagItems.length,
-  })),
+  tags: tagGroups
+    .filter(({ tag }) => !META_TAGS.has(tag))
+    .map(({ tag, slug, items: tagItems }) => ({
+      tag,
+      slug,
+      count: tagItems.length,
+    })),
 }).replace(/</g, '\\u003c');
 ---
 
@@ -38,10 +46,24 @@ const paletteData = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2592e'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#c2592e" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Picklist" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <title>{title}</title>
   </head>
   <body>
