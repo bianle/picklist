@@ -2007,6 +2007,735 @@
       ],
       "links": [],
       "fields": {}
+    },
+
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "desc": "微软现代终端宿主，支持多标签、分屏与丰富的个性化配置",
+      "tags": [
+        "软件",
+        "windows",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.WindowsTerminal"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "wsl",
+      "name": "WSL",
+      "desc": "Windows Subsystem for Linux，在 Windows 上直接运行 Linux 发行版",
+      "icon": "/icons/wsl.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "linux",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.WSL"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "visual-studio",
+      "name": "Visual Studio Community 2022",
+      "desc": "微软 IDE，用于 .NET、C++ 与 Windows 桌面应用开发",
+      "icon": "/icons/visual-studio.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Microsoft.VisualStudio.2022.Community"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL 17",
+      "desc": "功能强大的开源关系型数据库",
+      "icon": "/icons/postgresql.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id PostgreSQL.PostgreSQL.17"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "desc": "基于 Erlang 的开源消息队列与 AMQP 中间件",
+      "icon": "/icons/rabbitmq.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "erlang-otp",
+      "name": "Erlang OTP",
+      "desc": "Erlang/OTP 运行时与开发环境，RabbitMQ 的运行依赖",
+      "icon": "/icons/erlang-otp.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Erlang.ErlangOTP"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "desc": "轻量级嵌入式脚本语言",
+      "icon": "/icons/lua.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id DEVCOM.Lua"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "desc": "一体化 JavaScript 运行时、打包器与包管理器",
+      "icon": "/icons/bun.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Oven-sh.Bun"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "fnm",
+      "name": "fnm",
+      "desc": "用 Rust 编写的快速 Node.js 版本管理器",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Schniz.fnm"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "desc": "Astral 出品的极速 Python 包与项目管理器",
+      "icon": "/icons/uv.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "语言 / 运行时"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id astral-sh.uv"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo (Extended)",
+      "desc": "Go 编写的静态网站生成器，Extended 版支持 SCSS",
+      "icon": "/icons/hugo.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Hugo.Hugo.Extended"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "zellij",
+      "name": "Zellij",
+      "desc": "现代终端复用器，内置布局、窗格与插件系统",
+      "tags": [
+        "软件",
+        "windows",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Zellij.Zellij"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "termius",
+      "name": "Termius",
+      "desc": "跨平台 SSH 客户端，支持主机同步与 SFTP",
+      "icon": "/icons/termius.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Termius.Termius"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "motty",
+      "name": "Motty",
+      "desc": "Go 编写的原生 SSH 客户端，集成终端、SFTP、端口转发、VNC/RDP 与 AI 助手",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端 / ssh / 远程"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id t8y2.Motty"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "inno-setup",
+      "name": "Inno Setup",
+      "desc": "免费的 Windows 安装程序制作工具",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "api / 开发辅助"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JRSoftware.InnoSetup"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "drawio",
+      "name": "draw.io",
+      "desc": "开源流程图、架构图与 UML 绘图工具",
+      "icon": "/icons/drawio.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id JGraph.Draw"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "responsively-app",
+      "name": "Responsively App",
+      "desc": "多设备响应式网页预览与调试浏览器",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "浏览器"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Responsively.ResponsivelyApp"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "rebased",
+      "name": "Rebased",
+      "desc": "JetBrains 风格的 Git 图形客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "版本控制 / 协作"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id detachhead.rebased"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "chocolatey",
+      "name": "Chocolatey",
+      "desc": "Windows 社区包管理器，命令行安装与更新软件",
+      "icon": "/icons/chocolatey.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "增强"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Chocolatey.Chocolatey"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "bind9",
+      "name": "BIND 9",
+      "desc": "ISC 官方 DNS 服务器",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "数据库 / 中间件"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id ISC.Bind"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build CLI",
+      "desc": "xAI 的命令行编码助手",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id xAI.GrokBuild"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "desc": "Anthropic 桌面端 AI 助手",
+      "icon": "/icons/claude.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Anthropic.Claude"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "lobehub",
+      "name": "LobeHub",
+      "desc": "开源 AI 聊天客户端，支持多模型对话",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id LobeHub.LobeHub"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL",
+      "desc": "AI 翻译桌面客户端",
+      "icon": "/icons/deepl.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id DeepL.DeepL"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "feishu",
+      "name": "飞书",
+      "desc": "字节跳动推出的团队协作与办公套件",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id ByteDance.Feishu"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "wecom",
+      "name": "企业微信",
+      "desc": "腾讯企业办公沟通与客户联系工具",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.WeCom"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tencent-meeting",
+      "name": "腾讯会议",
+      "desc": "腾讯在线视频会议客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.TencentMeeting"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tencent-yuanbao",
+      "name": "腾讯元宝",
+      "desc": "腾讯 AI 助手桌面客户端",
+      "tags": [
+        "软件",
+        "windows",
+        "ai"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Tencent.Yuanbao"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "office-2021",
+      "name": "Microsoft Office 2021",
+      "desc": "微软 Office 专业增强版 2021，含 Word、Excel、PowerPoint 等",
+      "icon": "/icons/office-2021.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "desc": "开源密码管理器",
+      "icon": "/icons/bitwarden.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Bitwarden.Bitwarden"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "adobe-acrobat-pro",
+      "name": "Adobe Acrobat Pro",
+      "desc": "PDF 阅读与编辑工具",
+      "icon": "/icons/adobe-acrobat-pro.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "办公"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Adobe.Acrobat.Pro"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "photoshop",
+      "name": "Adobe Photoshop 2023",
+      "desc": "图像处理与设计软件",
+      "icon": "/icons/photoshop.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "图片处理"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ecopaste",
+      "name": "EcoPaste",
+      "desc": "跨平台剪贴板历史管理工具",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id EcoPaste.EcoPaste"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "desc": "开源远程桌面软件，支持自建中继服务器",
+      "icon": "/icons/rustdesk.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "sunlogin",
+      "name": "向日葵远程控制",
+      "desc": "国产远程控制与远程桌面工具",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "diskgenius",
+      "name": "DiskGenius",
+      "desc": "磁盘分区管理与数据恢复工具",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Eassos.DiskGenius"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "vmware-workstation",
+      "name": "VMware Workstation",
+      "desc": "桌面虚拟机软件，支持多系统同时运行",
+      "icon": "/icons/vmware-workstation.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "motrix-next",
+      "name": "MotrixNext",
+      "desc": "开源多协议下载管理器，基于 aria2 内核",
+      "tags": [
+        "软件",
+        "windows",
+        "下载"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id AnInsomniacy.MotrixNext"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "desc": "Mozilla 开源浏览器（中文版）",
+      "icon": "/icons/firefox.svg",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "浏览器"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Mozilla.Firefox.zh-CN"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "sony-music-center",
+      "name": "Music Center for PC",
+      "desc": "索尼音乐管理与 Walkman 传输工具",
+      "tags": [
+        "软件",
+        "windows",
+        "娱乐"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "winget install -e --id Sony.MusicCenter"
+        }
+      ],
+      "links": [],
+      "fields": {}
     }
   ]
 }
