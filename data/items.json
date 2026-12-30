@@ -1608,6 +1608,10 @@
         {
           "os": "windows",
           "run": "winget install eza-community.eza"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install eza"
         }
       ],
       "links": [],
