@@ -1,0 +1,48 @@
+---
+import type { ResolvedTopic } from '../lib/topics';
+import { logoHue, logoText } from '../lib/logo';
+
+interface Props {
+  topic: ResolvedTopic;
+}
+
+const { topic } = Astro.props;
+const maxLogos = 5;
+const logos = topic.items.slice(0, maxLogos);
+const installable = topic.items.filter((item) =>
+  item.commands.some((cmd) => cmd.os === 'windows' && /^\s*winget\s+install\b/.test(cmd.run)),
+).length;
+const tags = [...new Set(topic.items.flatMap((item) => item.tags))].filter(
+  (tag) => tag !== '软件' && tag !== 'windows',
+);
+---
+
+<a class="pack-card" href={`/topics/${topic.id}/`}>
+  <div class="pack-logos" aria-hidden="true">
+    {
+      logos.map((item) => {
+        const icon = item.icon?.trim() ?? '';
+        return (
+          <span class:list={['item-logo', 'pack-logo', icon && 'has-icon']} style={`--logo-h: ${logoHue(item.id || item.name)}`}>
+            {icon && <img class="item-logo-img" src={icon} alt="" decoding="async" />}
+            <span class="item-logo-text">{logoText(item.name)}</span>
+          </span>
+        );
+      })
+    }
+    {topic.items.length > maxLogos && <span class="pack-logo-more">+{topic.items.length - maxLogos}</span>}
+  </div>
+
+  <div class="pack-body">
+    <div class="pack-head">
+      <h2>{topic.name}</h2>
+      <span class="pack-count">{topic.items.length} 个条目</span>
+    </div>
+    {topic.desc && <p class="pack-desc">{topic.desc}</p>}
+    <p class="pack-meta">
+      {installable > 0 ? `${installable} 个可用 winget 一键安装` : '逐条复制命令安装'}
+      {tags.length > 0 && ` · 涉及 ${tags.slice(0, 3).join('、')}${tags.length > 3 ? ' 等' : ''}`}
+    </p>
+    <span class="pack-link">查看 Pack →</span>
+  </div>
+</a>

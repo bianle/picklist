@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackCard from '../../components/PackCard.astro';
+import { getItems } from '../../lib/data';
+import { getResolvedTopics } from '../../lib/topics';
+
+const items = getItems();
+const topics = getResolvedTopics(items);
+const totalEntries = new Set(topics.flatMap((topic) => topic.items.map((item) => item.id))).size;
+---
+
+<Base
+  title="Packs · Picklist"
+  description="Picklist Packs：按使用场景整理的人工精选软件包，一页看完清单并复制安装命令。"
+>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <span>Packs</span>
+  </nav>
+
+  <section class="hero">
+    <h1>Packs</h1>
+    <p>
+      按场景人工精选的软件包，每个 Pack 是一份可以直接照着装的清单。共 {topics.length} 个 Pack，覆盖 {totalEntries} 个条目。
+    </p>
+  </section>
+
+  {topics.length > 0 ? (
+    <div class="pack-grid">
+      {topics.map((topic) => <PackCard topic={topic} />)}
+    </div>
+  ) : (
+    <p class="empty-hint">还没有 Pack，先在 <a href="/topics/">专题</a> 中创建吧。</p>
+  )}
+</Base>

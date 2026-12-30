@@ -1204,3 +1204,129 @@ main.container {
     font-size: 18px;
   }
 }
+/* ---------- Packs 列表 ---------- */
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.pack-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm);
+  text-decoration: none;
+}
+
+.pack-logos {
+  display: flex;
+  align-items: center;
+}
+
+.pack-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  font-size: 14px;
+  box-shadow: 0 0 0 2px var(--bg-elevated);
+}
+
+.pack-logo + .pack-logo,
+.pack-logo + .pack-logo-more,
+.pack-logo-more {
+  margin-left: -10px;
+}
+
+.pack-logo.has-icon .item-logo-img {
+  padding: 6px;
+}
+
+.pack-logo-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px dashed var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pack-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.pack-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pack-head h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.pack-count {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pack-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.pack-meta {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pack-link {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .pack-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pack-card {
+    padding: 16px;
+  }
+}
