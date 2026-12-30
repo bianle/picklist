@@ -43,6 +43,6 @@ const tags = [...new Set(topic.items.flatMap((item) => item.tags))].filter(
       {installable > 0 ? `${installable} 个可用 winget 一键安装` : '逐条复制命令安装'}
       {tags.length > 0 && ` · 涉及 ${tags.slice(0, 3).join('、')}${tags.length > 3 ? ' 等' : ''}`}
     </p>
-    <span class="pack-link">查看 Pack →</span>
+    <span class="pack-link">查看合集 →</span>
   </div>
 </a>
