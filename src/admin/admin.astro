@@ -74,6 +74,17 @@ import '../styles/global.css';
               <span>Logo <small>可选，图片 URL 或本地路径（如 /icons/git.svg）</small></span>
               <input class="input" id="f-icon" autocomplete="off" placeholder="留空则使用字母 Logo" />
             </label>
+            <label class="form-field form-field-wide">
+              <span>分类 <small>可选，一个条目归一个分类，可从已有分类中选择或直接输入新分类</small></span>
+              <input
+                class="input"
+                id="f-category"
+                list="category-options"
+                autocomplete="off"
+                placeholder="例如 开发工具 / 系统工具 / 效率办公"
+              />
+              <datalist id="category-options"></datalist>
+            </label>
           </div>
 
           <fieldset class="form-section">

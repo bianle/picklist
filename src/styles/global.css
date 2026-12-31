@@ -546,6 +546,92 @@ main.container {
   text-decoration: none;
 }
 
+/* ---------- 分类 ---------- */
+
+.category-badge {
+  font-size: 11.5px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid transparent;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.category-badge:hover {
+  text-decoration: none;
+  border-color: currentColor;
+}
+
+.category-badge::before {
+  content: '▸ ';
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.category-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.category-strip-all {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.category-strip-all:hover {
+  color: var(--accent-text);
+}
+
+.category-strip-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.8;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.category-chip:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.category-chip.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.category-chip.is-active:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.category-chip.is-active .category-chip-count {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.category-chip-count {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
 .item-commands {
   display: flex;
   flex-direction: column;

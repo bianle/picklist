@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { dataSchema, type Item } from '../schema';
-import { tagSlug } from './normalize';
+import { categorySlug, tagSlug } from './normalize';
 
 /**
  * 每次调用都从磁盘读取 data/items.json，而不是静态 import JSON。
@@ -78,4 +78,39 @@ export function buildTagGroups(list: Item[]): TagGroup[] {
       return { tag, slug, items: tagItems };
     })
     .sort((a, b) => b.items.length - a.items.length || a.tag.localeCompare(b.tag, 'zh'));
+}
+
+export interface CategoryGroup {
+  category: string;
+  slug: string;
+  items: Item[];
+}
+
+/**
+ * 按条目的 category 字段分组。category 为空的条目（未分类）不进入任何分组。
+ * 分组顺序：条目多的在前，同数量按名称排序。
+ */
+export function buildCategoryGroups(list: Item[]): CategoryGroup[] {
+  const map = new Map<string, Item[]>();
+  for (const item of list) {
+    const category = item.category.trim();
+    if (!category) continue;
+    const bucket = map.get(category);
+    if (bucket) bucket.push(item);
+    else map.set(category, [item]);
+  }
+
+  const usedSlugs = new Set<string>();
+  return [...map.entries()]
+    .map(([category, categoryItems]) => {
+      let slug = categorySlug(category);
+      if (usedSlugs.has(slug)) {
+        let i = 2;
+        while (usedSlugs.has(`${slug}-${i}`)) i++;
+        slug = `${slug}-${i}`;
+      }
+      usedSlugs.add(slug);
+      return { category, slug, items: categoryItems };
+    })
+    .sort((a, b) => b.items.length - a.items.length || a.category.localeCompare(b.category, 'zh'));
 }

@@ -2,7 +2,7 @@
 import type { Item } from '../schema';
 import { letterOfName } from '../lib/letters';
 import { logoHue, logoText } from '../lib/logo';
-import { tagSlug } from '../lib/normalize';
+import { categorySlug, tagSlug } from '../lib/normalize';
 
 interface Props {
   item: Item;
@@ -37,6 +37,7 @@ const searchText = [
   item.name,
   plainDesc,
   item.id,
+  item.category,
   ...item.tags,
   ...item.commands.map((c) => c.run),
   ...item.links.flatMap((l) => [l.label, l.url]),
@@ -45,6 +46,7 @@ const searchText = [
   .join(' ')
   .toLowerCase();
 
+const category = item.category.trim();
 const fieldEntries = Object.entries(item.fields);
 const monogram = logoText(item.name);
 const hue = logoHue(item.id || item.name);
@@ -104,8 +106,13 @@ const icon = item.icon?.trim() ?? '';
   </div>
 
   {
-    item.tags.length > 0 && (
+    (category || item.tags.length > 0) && (
       <div class="item-tags">
+        {category && (
+          <a class="category-badge" href={`/categories/${categorySlug(category)}/`} title="分类">
+            {category}
+          </a>
+        )}
         {item.tags.map((tag) => (
           <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
             {tag}

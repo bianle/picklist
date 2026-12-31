@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import AlphabetIndex from '../../components/AlphabetIndex.astro';
+import CategoryBar from '../../components/CategoryBar.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { buildCategoryGroups, getItems, type CategoryGroup } from '../../lib/data';
+import { indexLetters, sortItemsByName } from '../../lib/letters';
+
+interface Props {
+  group: CategoryGroup;
+}
+
+export function getStaticPaths() {
+  return buildCategoryGroups(getItems()).map((group) => ({
+    params: { category: group.slug },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const allItems = getItems();
+const allGroups = buildCategoryGroups(allItems);
+const categoryChips = allGroups.map(({ category, slug, items }) => ({
+  category,
+  slug,
+  count: items.length,
+}));
+const sortedItems = sortItemsByName(group.items);
+const letters = indexLetters(group.items);
+---
+
+<Base
+  title={`${group.category} · 分类 · Picklist`}
+  description={`分类「${group.category}」下的 ${group.items.length} 个条目`}
+>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <a href="/categories/">分类</a>
+    <span aria-hidden="true">/</span>
+    <span>{group.category}</span>
+  </nav>
+
+  <section class="hero">
+    <h1>{group.category}</h1>
+    <p>{group.items.length} 个条目</p>
+    <CategoryBar categories={categoryChips} active={group.slug} total={allItems.length} />
+  </section>
+
+  <div class="content-with-index">
+    <AlphabetIndex letters={letters} />
+    <div class="item-grid" data-item-grid>
+      {sortedItems.map((item) => <ItemCard item={item} />)}
+    </div>
+  </div>
+</Base>

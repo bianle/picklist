@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import AlphabetIndex from '../components/AlphabetIndex.astro';
+import CategoryBar from '../components/CategoryBar.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { buildTagGroups, getItems } from '../lib/data';
+import { buildCategoryGroups, buildTagGroups, getItems } from '../lib/data';
 import { indexLetters, sortItemsByName } from '../lib/letters';
 
 const items = getItems();
 const tagGroups = buildTagGroups(items);
+const categoryGroups = buildCategoryGroups(items);
+const categoryChips = categoryGroups.map(({ category, slug, items: categoryItems }) => ({
+  category,
+  slug,
+  count: categoryItems.length,
+}));
 const sortedItems = sortItemsByName(items);
 const letters = indexLetters(items);
 ---
@@ -17,6 +24,11 @@ const letters = indexLetters(items);
     <p>
       共 {items.length} 个条目 · {tagGroups.length} 个标签。点击标签可查看同标签下的全部条目，按 Ctrl+K 可快速搜索。
     </p>
+    {
+      categoryChips.length > 0 && (
+        <CategoryBar categories={categoryChips} active="" total={items.length} />
+      )
+    }
   </section>
 
   <div class="content-with-index">

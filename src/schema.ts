@@ -23,6 +23,7 @@ export const itemSchema = z.object({
   name: z.string().trim().min(1, '名称不能为空'),
   desc: z.string().trim().default(''),
   icon: z.string().trim().optional(),
+  category: z.string().trim().default(''),
   tags: z.array(z.string().trim().min(1)).default([]),
   commands: z.array(commandSchema).default([]),
   links: z.array(linkSchema).default([]),

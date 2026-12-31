@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { buildCategoryGroups, getItems } from '../../lib/data';
+
+const items = getItems();
+const categories = buildCategoryGroups(items);
+const categorized = categories.reduce((total, group) => total + group.items.length, 0);
+const uncategorized = items.length - categorized;
+---
+
+<Base
+  title="分类 · Picklist"
+  description="Picklist 分类：按分类浏览软件、命令和其他条目。"
+>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">全部条目</a>
+    <span aria-hidden="true">/</span>
+    <span>分类</span>
+  </nav>
+
+  <section class="hero">
+    <h1>分类</h1>
+    <p>
+      共 {categories.length} 个分类，{categorized} 个已分类条目。
+      {uncategorized > 0 && `还有 ${uncategorized} 个条目暂未分类。`}
+    </p>
+  </section>
+
+  {categories.length > 0 ? (
+    <div class="topic-grid">
+      {categories.map((group) => (
+        <a class="topic-card" href={`/categories/${group.slug}/`}>
+          <div class="topic-card-head">
+            <h2>{group.category}</h2>
+            <span class="topic-count">{group.items.length} 个条目</span>
+          </div>
+          <div class="topic-preview">
+            {group.items.slice(0, 8).map((item) => (
+              <span class="topic-chip">{item.name}</span>
+            ))}
+            {group.items.length > 8 && (
+              <span class="topic-more">+{group.items.length - 8}</span>
+            )}
+          </div>
+          <span class="topic-link">查看分类</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class="empty-hint">
+      还没有分类，先到 <a href="/admin">录入后台</a> 给条目填上「分类」吧。
+    </p>
+  )}
+</Base>

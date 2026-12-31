@@ -7,7 +7,7 @@ import { getResolvedTopics } from '../../lib/topics';
 import { codeTheme } from '../../lib/code-theme';
 import { osLabels } from '../../lib/labels';
 import { logoHue, logoText } from '../../lib/logo';
-import { tagSlug } from '../../lib/normalize';
+import { categorySlug, tagSlug } from '../../lib/normalize';
 import type { Item } from '../../schema';
 
 interface Props {
@@ -46,6 +46,7 @@ const monogram = logoText(item.name);
 const hue = logoHue(item.id || item.name);
 const icon = item.icon?.trim() ?? '';
 const fieldEntries = Object.entries(item.fields);
+const category = item.category.trim();
 
 type Command = (typeof item.commands)[number];
 const osGroups: { os: string; label: string; commands: Command[] }[] = [];
@@ -154,8 +155,13 @@ const jsonLd = JSON.stringify(
           )
         }
         {
-          item.tags.length > 0 && (
+          (category || item.tags.length > 0) && (
             <div class="item-tags">
+              {category && (
+                <a class="category-badge" href={`/categories/${categorySlug(category)}/`} title="分类">
+                  {category}
+                </a>
+              )}
               {item.tags.map((tag) => (
                 <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
                   {tag}

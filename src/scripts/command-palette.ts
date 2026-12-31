@@ -14,6 +14,7 @@ interface PaletteItem {
   id: string;
   name: string;
   desc: string;
+  category?: string;
   tags: string[];
   commands: PaletteCommand[];
   links: PaletteLink[];
@@ -120,6 +121,19 @@ function buildEntries(): Entry[] {
     },
   });
 
+  entries.push({
+    kind: 'action',
+    group: '导航',
+    kindLabel: '导航',
+    title: '浏览分类',
+    subtitle: '打开分类页',
+    search: '分类 categories category',
+    titleLower: '浏览分类',
+    run: () => {
+      window.location.href = '/categories/';
+    },
+  });
+
   for (const tag of data.tags) {
     entries.push({
       kind: 'tag',
@@ -137,6 +151,7 @@ function buildEntries(): Entry[] {
 
   for (const item of data.items) {
     const itemTags = item.tags.join(' ');
+    const itemCategory = item.category ?? '';
     const commandTexts = item.commands.map((cmd) => cmd.run).join(' ');
     const linkTexts = item.links.flatMap((link) => [link.label, link.url]).join(' ');
     const subtitle =
@@ -148,7 +163,7 @@ function buildEntries(): Entry[] {
       kindLabel: '条目',
       title: item.name,
       subtitle,
-      search: `${item.id} ${item.name} ${item.desc} ${itemTags} ${commandTexts} ${linkTexts}`.toLowerCase(),
+      search: `${item.id} ${item.name} ${item.desc} ${itemCategory} ${itemTags} ${commandTexts} ${linkTexts}`.toLowerCase(),
       titleLower: item.name.toLowerCase(),
       run: () => revealItem(item.id),
     });

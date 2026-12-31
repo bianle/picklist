@@ -1,0 +1,35 @@
+---
+interface Props {
+  categories: { category: string; slug: string; count: number }[];
+  /** 当前选中的分类 slug；空字符串表示「全部」 */
+  active: string;
+  total: number;
+}
+
+const { categories, active, total } = Astro.props;
+---
+
+<nav class="category-strip" aria-label="分类" data-category-bar>
+  <span class="category-strip-label">分类</span>
+  <a
+    class:list={['category-chip', active === '' && 'is-active']}
+    href="/"
+    aria-current={active === '' ? 'page' : undefined}
+  >
+    全部
+    <span class="category-chip-count">{total}</span>
+  </a>
+  {
+    categories.map((group) => (
+      <a
+        class:list={['category-chip', active === group.slug && 'is-active']}
+        href={`/categories/${group.slug}/`}
+        aria-current={active === group.slug ? 'page' : undefined}
+      >
+        {group.category}
+        <span class="category-chip-count">{group.count}</span>
+      </a>
+    ))
+  }
+  <a class="category-strip-all" href="/categories/">全部分类页 →</a>
+</nav>

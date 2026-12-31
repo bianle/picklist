@@ -14,9 +14,12 @@ if (nav) {
     }
   }
 
+  function cardsInOrder(): HTMLElement[] {
+    return [...document.querySelectorAll<HTMLElement>('[data-item-card][data-letter]')];
+  }
+
   function cardFor(letter: string): HTMLElement | null {
-    const escaped = letter.replace(/["\\]/g, '\\$&');
-    return document.querySelector<HTMLElement>(`[data-item-card][data-letter="${escaped}"]`);
+    return cardsInOrder().find((card) => card.dataset.letter === letter) ?? null;
   }
 
   for (const btn of buttons) {
@@ -32,7 +35,7 @@ if (nav) {
   let ticking = false;
   function updateOnScroll(): void {
     ticking = false;
-    const cards = [...document.querySelectorAll<HTMLElement>('[data-item-card][data-letter]')];
+    const cards = cardsInOrder();
     if (cards.length === 0) return;
     const offset = 110;
     let current = cards[0]?.dataset.letter ?? '';

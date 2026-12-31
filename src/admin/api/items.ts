@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { ZodError } from 'zod';
 import { dataSchema, itemSchema, type Item, type PicklistData } from '../../schema';
-import { generateItemId, normalizeTag, normalizeTags } from '../../lib/normalize';
+import { generateItemId, normalizeCategory, normalizeTag, normalizeTags } from '../../lib/normalize';
 
 // 仅开发环境注入的路由；显式声明为按需渲染，dev server 才允许 POST
 export const prerender = false;
@@ -110,6 +110,7 @@ export const POST: APIRoute = async ({ request }) => {
         name: raw.name,
         desc: raw.desc ?? '',
         icon: typeof raw.icon === 'string' ? raw.icon.trim() : '',
+        category: normalizeCategory(typeof raw.category === 'string' ? raw.category : ''),
         tags: normalizeTags(Array.isArray(raw.tags) ? raw.tags.map(String) : []),
         commands: Array.isArray(raw.commands) ? raw.commands : [],
         links: Array.isArray(raw.links) ? raw.links : [],
