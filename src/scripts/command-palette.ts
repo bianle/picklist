@@ -87,25 +87,6 @@ function showToast(message: string): void {
   }, 1600);
 }
 
-function flashCard(card: HTMLElement): void {
-  card.classList.remove('is-flash');
-  void card.offsetWidth;
-  card.classList.add('is-flash');
-  window.setTimeout(() => card.classList.remove('is-flash'), 1600);
-}
-
-function revealItem(id: string): void {
-  const card = document.querySelector<HTMLElement>(
-    `[data-item-id="${id.replace(/["\\]/g, '\\$&')}"]`,
-  );
-  if (!card) {
-    window.location.href = `/#item-${encodeURIComponent(id)}`;
-    return;
-  }
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  flashCard(card);
-}
-
 function buildEntries(): Entry[] {
   const data = readPaletteData();
   const entries: Entry[] = [];
@@ -182,7 +163,9 @@ function buildEntries(): Entry[] {
       subtitle,
       search: `${item.id} ${item.name} ${item.desc} ${itemCategory} ${itemTags} ${commandTexts} ${linkTexts}`.toLowerCase(),
       titleLower: item.name.toLowerCase(),
-      run: () => revealItem(item.id),
+      run: () => {
+        window.location.href = `/items/${item.id}/`;
+      },
     });
 
     for (const cmd of item.commands) {
