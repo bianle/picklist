@@ -961,6 +961,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id dandavison.delta"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install delta"
         }
       ],
       "links": [],
