@@ -2469,6 +2469,10 @@
         {
           "os": "windows",
           "run": "winget install --id ajeetdsouza.zoxide -e"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install zoxide"
         }
       ],
       "links": [],
