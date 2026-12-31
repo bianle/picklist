@@ -3332,6 +3332,34 @@
       ],
       "links": [],
       "fields": {}
+    },
+    {
+      "id": "atd",
+      "name": "atd",
+      "desc": "Linux 的一次性定时任务守护进程，配合 at 命令安排只执行一次的延迟任务",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "linux",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "linux",
+          "run": "sudo apt install at"
+        },
+        {
+          "os": "linux",
+          "run": "sudo dnf install at"
+        },
+        {
+          "os": "linux",
+          "run": "sudo pacman -S at"
+        }
+      ],
+      "links": [],
+      "fields": {}
     }
   ]
 }
