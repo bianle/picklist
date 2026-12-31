@@ -26,10 +26,16 @@ interface Row {
   pmLabel: string;
 }
 
+interface PmGroup {
+  pm: string;
+  label: string;
+  rows: Row[];
+}
+
 interface OsGroup {
   os: string;
   label: string;
-  rows: Row[];
+  pmGroups: PmGroup[];
 }
 
 const STORAGE_KEY = 'picklist:selection';
@@ -174,11 +180,13 @@ function buildGroups(): OsGroup[] {
   for (const os of order) {
     if (os === 'other' && !byOs.has('other')) continue;
     const pmMap = byOs.get(os);
-    const rows: Row[] = [];
+    const pmGroups: PmGroup[] = [];
     if (pmMap) {
-      for (const list of pmMap.values()) rows.push(...list);
+      for (const [pm, rows] of pmMap) {
+        pmGroups.push({ pm, label: packageManagerLabel(pm) || '未识别', rows });
+      }
     }
-    groups.push({ os, label: osLabels[os] ?? os, rows });
+    groups.push({ os, label: osLabels[os] ?? os, pmGroups });
   }
   return groups;
 }
@@ -222,44 +230,61 @@ function buildCard(group: OsGroup): HTMLElement {
   const card = el('section', 'cmd-card summary-card');
   card.setAttribute('aria-label', `${group.label} 命令`);
 
+  const total = group.pmGroups.reduce((sum, pm) => sum + pm.rows.length, 0);
   const head = el('div', 'summary-card-head');
-  head.append(el('h3', 'cmd-card-title', group.label));
-  if (group.rows.length > 0) {
-    const copyAll = el('button', 'summary-copy-all', `复制全部（${group.rows.length}）`);
-    copyAll.type = 'button';
-    copyAll.dataset.summaryCopyAll = group.rows.map((row) => row.run).join('\n');
-    head.append(copyAll);
-  }
+  const title = el('h3', 'cmd-card-title', group.label);
+  if (total > 0) title.append(el('span', 'summary-card-count', ` · ${total} 条`));
+  head.append(title);
   card.append(head);
 
-  if (group.rows.length === 0) {
+  if (total === 0) {
     card.append(el('p', 'summary-empty', '暂无命令'));
     return card;
   }
 
-  const body = el('div', 'cmd-card-body');
-  for (const row of group.rows) {
-    const rowEl = el('div', 'command-row');
-    if (row.pmLabel) rowEl.append(el('span', 'pm-badge', row.pmLabel));
-    rowEl.append(el('code', 'command-text', row.run));
+  for (const pmGroup of group.pmGroups) {
+    const section = el('div', 'pm-group');
+    section.dataset.pmGroup = pmGroup.pm;
 
-    const copy = el('button', 'copy-btn');
-    copy.type = 'button';
-    copy.dataset.copy = row.run;
-    copy.title = '复制';
-    copy.setAttribute('aria-label', `复制命令 ${row.run}`);
-    copy.innerHTML = COPY_ICON;
-    rowEl.append(copy);
+    const pmHead = el('div', 'pm-group-head');
+    pmHead.append(el('span', 'pm-group-name', pmGroup.label));
+    pmHead.append(el('span', 'pm-group-count', `${pmGroup.rows.length} 条`));
 
-    body.append(rowEl);
+    const copyAll = el('button', 'summary-copy-all', `复制全部（${pmGroup.rows.length}）`);
+    copyAll.type = 'button';
+    copyAll.dataset.summaryCopyAll = pmGroup.rows.map((row) => row.run).join('\n');
+    copyAll.setAttribute('aria-label', `复制全部 ${pmGroup.label} 命令`);
+    pmHead.append(copyAll);
+    section.append(pmHead);
+
+    const body = el('div', 'cmd-card-body');
+    for (const row of pmGroup.rows) {
+      const rowEl = el('div', 'command-row');
+      rowEl.append(el('code', 'command-text', row.run));
+
+      const copy = el('button', 'copy-btn');
+      copy.type = 'button';
+      copy.dataset.copy = row.run;
+      copy.title = '复制';
+      copy.setAttribute('aria-label', `复制命令 ${row.run}`);
+      copy.innerHTML = COPY_ICON;
+      rowEl.append(copy);
+
+      body.append(rowEl);
+    }
+    section.append(body);
+    card.append(section);
   }
-  card.append(body);
+
   return card;
 }
 
 function renderDialog(): void {
   const groups = buildGroups();
-  const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+  const total = groups.reduce(
+    (sum, group) => sum + group.pmGroups.reduce((n, pm) => n + pm.rows.length, 0),
+    0,
+  );
   if (subEl) subEl.textContent = `已选 ${selected.length} 项 · 共 ${total} 条命令`;
   chipsEl?.replaceChildren(...selected.map(buildChip));
   groupsEl?.replaceChildren(...groups.map(buildCard));
