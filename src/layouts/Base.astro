@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import CommandPalette from '../components/CommandPalette.astro';
+import SelectionBar from '../components/SelectionBar.astro';
 import { buildTagGroups, getCategories, getCategoryName, getItems, META_TAGS } from '../lib/data';
 
 interface Props {
@@ -105,11 +106,13 @@ const paletteData = JSON.stringify({
     </footer>
 
     <CommandPalette />
+    <SelectionBar />
 
     <script type="application/json" id="palette-data" set:html={paletteData}></script>
     <script>
       import '../scripts/picklist';
       import '../scripts/command-palette';
+      import '../scripts/selection';
     </script>
   </body>
 </html>

@@ -89,6 +89,14 @@ const icon = item.icon?.trim() ?? '';
           </div>
         )
       }
+      <label class="item-select" title="选中以汇总命令">
+        <input
+          type="checkbox"
+          data-item-select
+          value={item.id}
+          aria-label={`选择 ${item.name}`}
+        />
+      </label>
     </div>
     {
       item.desc && (

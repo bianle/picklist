@@ -1,0 +1,39 @@
+---
+---
+
+<div class="selection-bar" data-selection-bar hidden>
+  <span class="selection-count" data-selection-count></span>
+  <div class="selection-actions">
+    <button type="button" class="selection-btn" data-selection-clear>清空</button>
+    <button type="button" class="selection-btn selection-btn-primary" data-selection-open>
+      查看命令汇总
+    </button>
+  </div>
+</div>
+
+<dialog class="summary" data-selection-dialog aria-labelledby="summary-title">
+  <div class="summary-panel">
+    <header class="summary-head">
+      <div class="summary-head-main">
+        <h2 id="summary-title">命令汇总</h2>
+        <p class="summary-sub" data-summary-sub></p>
+      </div>
+      <button type="button" class="icon-btn summary-close" data-summary-close aria-label="关闭">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="summary-items" data-summary-items></div>
+    <div class="summary-body">
+      <div class="cmd-cards" data-summary-groups></div>
+    </div>
+  </div>
+</dialog>
