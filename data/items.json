@@ -207,6 +207,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Fastfetch-cli.Fastfetch"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install fastfetch"
         }
       ],
       "links": [],
@@ -227,6 +231,273 @@
         {
           "os": "windows",
           "run": "winget install -e --id aristocratos.btop4win"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install btop"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "dust",
+      "name": "dust",
+      "desc": "更直观的 du 替代品，快速查看目录与文件的磁盘占用",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install dust"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "procs",
+      "name": "procs",
+      "desc": "现代化的 ps 替代品，用 Rust 编写，支持彩色输出、模糊搜索与自定义列",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install procs"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "atuin",
+      "name": "Atuin",
+      "desc": "Shell 历史记录管理工具，支持模糊搜索、加密同步与统计",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "开发工具"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install atuin"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "duf",
+      "name": "duf",
+      "desc": "磁盘使用情况与可用空间查看工具，以表格形式展示挂载点",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install duf"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "gping",
+      "name": "gping",
+      "desc": "带图表的 ping 工具，实时可视化延迟变化",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install gping"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "aria2",
+      "name": "aria2",
+      "desc": "轻量级命令行下载工具，支持 HTTP/HTTPS、FTP、BitTorrent 与多线程下载",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络",
+        "下载"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install aria2"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "speedtest-cli",
+      "name": "speedtest-cli",
+      "desc": "命令行网络测速工具，测试下载、上传速度与延迟",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install speedtest-cli"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "tokei",
+      "name": "tokei",
+      "desc": "代码行数统计工具，按语言统计文件数、代码行、注释与空行",
+      "category": "dev",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install tokei"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "dog",
+      "name": "dog",
+      "desc": "命令友好的 DNS 查询工具，彩色输出并支持多种记录类型",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install dog"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "desc": "命令行 URL 传输工具，用于发送 HTTP 请求、下载文件与接口调试",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install curl"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "xh",
+      "name": "xh",
+      "desc": "命令友好的 HTTP 请求工具，语法简洁，支持彩色输出与 JSON 格式化",
+      "category": "network",
+      "tags": [
+        "软件",
+        "windows",
+        "网络",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install xh"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "win32yank",
+      "name": "win32yank",
+      "desc": "Windows 剪贴板命令行工具，常配合 WSL / Neovim 实现系统剪贴板互通",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "pip install win32yank"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install win32yank"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "ventoy",
+      "name": "Ventoy",
+      "desc": "多合一启动 U 盘制作工具，直接拷贝多个 ISO 镜像即可选择启动",
+      "category": "system",
+      "tags": [
+        "软件",
+        "windows",
+        "系统",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install ventoy"
         }
       ],
       "links": [],
@@ -304,6 +575,49 @@
         {
           "os": "windows",
           "run": "winget install -e --id jqlang.jq"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install jq"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "yq",
+      "name": "yq",
+      "desc": "命令行 YAML/JSON/XML 处理工具，语法与 jq 类似",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install yq"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "jid",
+      "name": "jid",
+      "desc": "交互式 JSON 过滤工具，边输入 jq 表达式边实时预览结果",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install jid"
         }
       ],
       "links": [],
@@ -522,6 +836,30 @@
         {
           "os": "windows",
           "run": "winget install -e --id vim.vim"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install vim"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "vimtutor",
+      "name": "vimtutor",
+      "desc": "Vim 自带的交互式教程，通过练习快速掌握 Vim 基本操作",
+      "category": "editor",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "编辑器 / ide"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install vimtutor"
         }
       ],
       "links": [],
@@ -921,6 +1259,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Git.Git"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install git"
         }
       ],
       "links": [],
@@ -941,6 +1283,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id JesseDuffield.lazygit"
+        },
+        {
+          "os": "windows",
+          "run": "scoop bucket add extras\nscoop install lazygit"
         }
       ],
       "links": [],
@@ -1380,6 +1726,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id HTTPie.HTTPie"
+        },
+        {
+          "os": "windows",
+          "run": "pip install httpie"
         }
       ],
       "links": [],
@@ -1632,6 +1982,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Rclone.Rclone"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install rclone"
         }
       ],
       "links": [],
@@ -1674,6 +2028,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Casey.Just"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install just"
         }
       ],
       "links": [],
@@ -2076,6 +2434,26 @@
       "fields": {}
     },
     {
+      "id": "less",
+      "name": "less",
+      "desc": "终端分页查看器，支持向前翻页浏览长文本，常与 git、man 等命令配合使用",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "开发工具",
+        "终端"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install less"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
       "id": "zoxide",
       "name": "zoxide",
       "desc": "智能 cd 替代工具，记录访问频率以快速跳转到常用目录",
@@ -2372,6 +2750,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Zellij.Zellij"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install zellij"
         }
       ],
       "links": [],
