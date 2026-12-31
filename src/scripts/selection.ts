@@ -193,15 +193,6 @@ function buildGroups(): OsGroup[] {
 
 // ---------- 汇总弹层渲染 ----------
 
-const COPY_ICON = `
-  <svg class="copy-btn-icon copy-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-    <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-  </svg>
-  <svg class="copy-btn-icon copy-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m5 12 4 4 10-10"></path>
-  </svg>`;
-
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className?: string,
@@ -257,22 +248,9 @@ function buildCard(group: OsGroup): HTMLElement {
     pmHead.append(copyAll);
     section.append(pmHead);
 
-    const body = el('div', 'cmd-card-body');
-    for (const row of pmGroup.rows) {
-      const rowEl = el('div', 'command-row');
-      rowEl.append(el('code', 'command-text', row.run));
-
-      const copy = el('button', 'copy-btn');
-      copy.type = 'button';
-      copy.dataset.copy = row.run;
-      copy.title = '复制';
-      copy.setAttribute('aria-label', `复制命令 ${row.run}`);
-      copy.innerHTML = COPY_ICON;
-      rowEl.append(copy);
-
-      body.append(rowEl);
-    }
-    section.append(body);
+    const pre = el('pre', 'pm-code');
+    pre.append(el('code', '', pmGroup.rows.map((row) => row.run).join('\n')));
+    section.append(pre);
     card.append(section);
   }
 
