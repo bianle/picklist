@@ -676,6 +676,10 @@
         {
           "os": "windows",
           "run": "winget install -e --id Starship.Starship"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install starship"
         }
       ],
       "links": [],
@@ -3284,6 +3288,46 @@
         {
           "os": "windows",
           "run": "winget install -e --id Sony.MusicCenter"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "chezmoi",
+      "name": "chezmoi",
+      "desc": "跨平台的 dotfiles 管理工具，用 Git 仓库在多台机器间同步配置文件",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install chezmoi"
+        }
+      ],
+      "links": [],
+      "fields": {}
+    },
+    {
+      "id": "wget",
+      "name": "wget",
+      "desc": "命令行下载工具，支持 HTTP/HTTPS、FTP 与断点续传",
+      "category": "cli",
+      "tags": [
+        "软件",
+        "windows",
+        "终端",
+        "工具箱"
+      ],
+      "commands": [
+        {
+          "os": "windows",
+          "run": "scoop install wget"
         }
       ],
       "links": [],
