@@ -1719,6 +1719,10 @@
         {
           "os": "windows",
           "run": "winget install sharkdp.bat"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install bat"
         }
       ],
       "links": [],
@@ -2014,6 +2018,10 @@
         {
           "os": "windows",
           "run": "winget install --id BurntSushi.ripgrep.MSVC -e"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install ripgrep"
         }
       ],
       "links": [],
@@ -2034,6 +2042,10 @@
         {
           "os": "windows",
           "run": "winget install --id sharkdp.fd -e"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install fd"
         }
       ],
       "links": [],
@@ -2054,6 +2066,10 @@
         {
           "os": "windows",
           "run": "winget install --id junegunn.fzf -e"
+        },
+        {
+          "os": "windows",
+          "run": "scoop install fzf"
         }
       ],
       "links": [],
