@@ -35,10 +35,26 @@ export const dataSchema = z.object({
   items: z.array(itemSchema),
 });
 
+export const categorySchema = z.object({
+  slug: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9_-]*$/, '分类 slug 只能包含小写字母、数字、- 和 _'),
+  name: z.string().trim().min(1, '分类名称不能为空'),
+  desc: z.string().trim().default(''),
+  order: z.number().int().default(0),
+});
+
+export const categoriesDataSchema = z.object({
+  version: z.literal(1),
+  categories: z.array(categorySchema),
+});
+
 export type Item = z.infer<typeof itemSchema>;
 export type Command = z.infer<typeof commandSchema>;
 export type LinkItem = z.infer<typeof linkSchema>;
 export type PicklistData = z.infer<typeof dataSchema>;
+export type Category = z.infer<typeof categorySchema>;
+export type CategoriesData = z.infer<typeof categoriesDataSchema>;
 
 export const topicSchema = z.object({
   id: z

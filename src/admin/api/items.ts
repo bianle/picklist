@@ -3,7 +3,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { ZodError } from 'zod';
 import { dataSchema, itemSchema, type Item, type PicklistData } from '../../schema';
-import { generateItemId, normalizeCategory, normalizeTag, normalizeTags } from '../../lib/normalize';
+import { generateItemId, normalizeTag, normalizeTags } from '../../lib/normalize';
+import { getCategories } from '../../lib/data';
 
 // 仅开发环境注入的路由；显式声明为按需渲染，dev server 才允许 POST
 export const prerender = false;
@@ -105,12 +106,17 @@ export const POST: APIRoute = async ({ request }) => {
       if (isNew && idx !== -1) throw new Error(`ID「${id}」已存在，请换一个`);
       if (!isNew && idx === -1) throw new Error(`找不到条目「${id}」`);
 
+      const category = typeof raw.category === 'string' ? raw.category.trim() : '';
+      if (category && !getCategories().some((entry) => entry.slug === category)) {
+        throw new Error(`分类「${category}」未在 data/categories.json 中定义`);
+      }
+
       const item: Item = itemSchema.parse({
         id,
         name: raw.name,
         desc: raw.desc ?? '',
         icon: typeof raw.icon === 'string' ? raw.icon.trim() : '',
-        category: normalizeCategory(typeof raw.category === 'string' ? raw.category : ''),
+        category,
         tags: normalizeTags(Array.isArray(raw.tags) ? raw.tags.map(String) : []),
         commands: Array.isArray(raw.commands) ? raw.commands : [],
         links: Array.isArray(raw.links) ? raw.links : [],

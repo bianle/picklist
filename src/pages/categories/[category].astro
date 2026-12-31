@@ -20,8 +20,8 @@ export function getStaticPaths() {
 const { group } = Astro.props;
 const allItems = getItems();
 const allGroups = buildCategoryGroups(allItems);
-const categoryChips = allGroups.map(({ category, slug, items }) => ({
-  category,
+const categoryChips = allGroups.map(({ name, slug, items }) => ({
+  category: name,
   slug,
   count: items.length,
 }));
@@ -30,27 +30,33 @@ const letters = indexLetters(group.items);
 ---
 
 <Base
-  title={`${group.category} · 分类 · Picklist`}
-  description={`分类「${group.category}」下的 ${group.items.length} 个条目`}
+  title={`${group.name} · 分类 · Picklist`}
+  description={group.desc || `分类「${group.name}」下的 ${group.items.length} 个条目`}
 >
   <nav class="breadcrumb" aria-label="面包屑">
     <a href="/">全部条目</a>
     <span aria-hidden="true">/</span>
     <a href="/categories/">分类</a>
     <span aria-hidden="true">/</span>
-    <span>{group.category}</span>
+    <span>{group.name}</span>
   </nav>
 
   <section class="hero">
-    <h1>{group.category}</h1>
-    <p>{group.items.length} 个条目</p>
+    <h1>{group.name}</h1>
+    <p>
+      {group.items.length} 个条目{group.desc && ` · ${group.desc}`}
+    </p>
     <CategoryBar categories={categoryChips} active={group.slug} total={allItems.length} />
   </section>
 
-  <div class="content-with-index">
-    <AlphabetIndex letters={letters} />
-    <div class="item-grid" data-item-grid>
-      {sortedItems.map((item) => <ItemCard item={item} />)}
+  {group.items.length > 0 ? (
+    <div class="content-with-index">
+      <AlphabetIndex letters={letters} />
+      <div class="item-grid" data-item-grid>
+        {sortedItems.map((item) => <ItemCard item={item} />)}
+      </div>
     </div>
-  </div>
+  ) : (
+    <p class="empty-hint">这个分类下还没有条目，先到 <a href="/admin">录入后台</a> 添加吧。</p>
+  )}
 </Base>

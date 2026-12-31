@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import CommandPalette from '../components/CommandPalette.astro';
-import { buildTagGroups, getItems, META_TAGS } from '../lib/data';
+import { buildTagGroups, getCategories, getCategoryName, getItems, META_TAGS } from '../lib/data';
 
 interface Props {
   title?: string;
@@ -21,6 +21,7 @@ const {
 
 const items = getItems();
 const tagGroups = buildTagGroups(items);
+const categories = getCategories();
 const site = Astro.site ?? new URL('https://list.bianle.me');
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
 const ogImage = new URL('/og.png', site).href;
@@ -29,7 +30,7 @@ const paletteData = JSON.stringify({
     id,
     name,
     desc,
-    category,
+    category: getCategoryName(category, categories),
     tags,
     commands,
     links,
@@ -41,6 +42,11 @@ const paletteData = JSON.stringify({
       slug,
       count: tagItems.length,
     })),
+  categories: categories.map(({ slug, name }) => ({
+    tag: name,
+    slug,
+    count: items.filter((item) => item.category === slug).length,
+  })),
 }).replace(/</g, '\\u003c');
 ---
 

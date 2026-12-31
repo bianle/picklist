@@ -57,8 +57,28 @@ const fName = $<HTMLInputElement>('f-name');
 const fId = $<HTMLInputElement>('f-id');
 const fDesc = $<HTMLTextAreaElement>('f-desc');
 const fIcon = $<HTMLInputElement>('f-icon');
-const fCategory = $<HTMLInputElement>('f-category');
-const categoryOptions = $<HTMLDataListElement>('category-options');
+const fCategory = $<HTMLSelectElement>('f-category');
+
+interface CategoryInfo {
+  slug: string;
+  name: string;
+  desc?: string;
+}
+
+const categories: CategoryInfo[] = (() => {
+  try {
+    const el = document.getElementById('categories-data');
+    return el?.textContent ? (JSON.parse(el.textContent) as CategoryInfo[]) : [];
+  } catch {
+    return [];
+  }
+})();
+
+const categoryNames = new Map(categories.map((category) => [category.slug, category.name]));
+
+function categoryNameOf(slug: string): string {
+  return categoryNames.get(slug) ?? slug;
+}
 const formTitle = $<HTMLElement>('form-title');
 const saveStatus = $<HTMLElement>('save-status');
 const saveBtn = $<HTMLButtonElement>('save-btn');
@@ -115,24 +135,6 @@ function allTags(): Array<[string, number]> {
   return [...counts.entries()].sort(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'),
   );
-}
-
-function allCategories(): Array<[string, number]> {
-  const counts = new Map<string, number>();
-  for (const item of items) {
-    const category = (item.category ?? '').trim();
-    if (!category) continue;
-    counts.set(category, (counts.get(category) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort(
-    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'),
-  );
-}
-
-function renderCategoryOptions(): void {
-  categoryOptions.innerHTML = allCategories()
-    .map(([category]) => `<option value="${esc(category)}"></option>`)
-    .join('');
 }
 
 /* ---------- 标签编辑 ---------- */
@@ -314,7 +316,7 @@ function collectRaw(): RawItem {
     name: fName.value.trim(),
     desc: fDesc.value.trim(),
     icon: fIcon.value.trim(),
-    category: fCategory.value.trim(),
+    category: fCategory.value,
     tags: collectTags(),
     commands: collectCommands(),
     links: collectLinks(),
@@ -329,7 +331,7 @@ function renderList(): void {
   const filtered = items.filter(
     (item) =>
       !q ||
-      [item.id, item.name, item.desc, item.category ?? '', ...item.tags]
+      [item.id, item.name, item.desc, categoryNameOf(item.category ?? ''), ...item.tags]
         .join(' ')
         .toLowerCase()
         .includes(q),
@@ -346,7 +348,7 @@ function renderList(): void {
     .map((item) => {
       const meta = [
         item.id,
-        (item.category ?? '').trim(),
+        categoryNameOf((item.category ?? '').trim()),
         ...item.tags.slice(0, 3),
         item.commands.length > 0 ? `${item.commands.length} 条命令` : '',
       ]
@@ -435,7 +437,6 @@ form.addEventListener('submit', async (event) => {
     if (Array.isArray(data.items)) items = data.items;
     renderList();
     renderTagPanel();
-    renderCategoryOptions();
     if (data.item) openItem(data.item);
     setStatus('已保存', 'ok');
   } catch (err) {
@@ -457,7 +458,6 @@ deleteBtn.addEventListener('click', async () => {
     if (Array.isArray(data.items)) items = data.items;
     renderList();
     renderTagPanel();
-    renderCategoryOptions();
     openItem(null);
     setStatus('已删除', 'ok');
   } catch (err) {
@@ -527,7 +527,6 @@ async function runTagAction(
     if (Array.isArray(data.items)) items = data.items;
     renderList();
     renderTagPanel();
-    renderCategoryOptions();
     if (to === null) {
       draftTags = draftTags.filter((tag) => tag !== from);
     } else if (draftTags.includes(from)) {
@@ -594,11 +593,9 @@ async function loadItems(): Promise<void> {
 }
 
 renderTagPanel();
-renderCategoryOptions();
 openItem(null);
 itemList.innerHTML = '<div class="admin-list-empty">加载中…</div>';
 void loadItems().then(() => {
   renderList();
   renderTagPanel();
-  renderCategoryOptions();
 });

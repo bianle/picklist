@@ -29,6 +29,7 @@ interface PaletteTag {
 interface PaletteData {
   items: PaletteItem[];
   tags: PaletteTag[];
+  categories: PaletteTag[];
 }
 
 type EntryKind = 'action' | 'tag' | 'item' | 'command' | 'link';
@@ -60,15 +61,16 @@ const listEl = document.querySelector<HTMLElement>('[data-cmdk-list]');
 
 function readPaletteData(): PaletteData {
   const el = document.getElementById('palette-data');
-  if (!el?.textContent) return { items: [], tags: [] };
+  if (!el?.textContent) return { items: [], tags: [], categories: [] };
   try {
     const parsed = JSON.parse(el.textContent) as Partial<PaletteData>;
     return {
       items: Array.isArray(parsed.items) ? parsed.items : [],
       tags: Array.isArray(parsed.tags) ? parsed.tags : [],
+      categories: Array.isArray(parsed.categories) ? parsed.categories : [],
     };
   } catch {
-    return { items: [], tags: [] };
+    return { items: [], tags: [], categories: [] };
   }
 }
 
@@ -133,6 +135,21 @@ function buildEntries(): Entry[] {
       window.location.href = '/categories/';
     },
   });
+
+  for (const category of data.categories) {
+    entries.push({
+      kind: 'tag',
+      group: '分类',
+      kindLabel: '分类',
+      title: category.tag,
+      subtitle: `${category.count} 个条目`,
+      search: `${category.tag} 分类 category`,
+      titleLower: category.tag.toLowerCase(),
+      run: () => {
+        window.location.href = `/categories/${category.slug}/`;
+      },
+    });
+  }
 
   for (const tag of data.tags) {
     entries.push({

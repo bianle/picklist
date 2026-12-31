@@ -33,21 +33,6 @@ export function tagSlug(tag: string): string {
   );
 }
 
-/** 统一分类写法：去掉首尾空格、压缩空白（保留原有大小写）。 */
-export function normalizeCategory(category: string): string {
-  return category.trim().replace(/\s+/g, ' ');
-}
-
-/** 分类在 URL 中使用的片段：规则与标签一致 */
-export function categorySlug(category: string): string {
-  const slug = normalizeTag(category)
-    .replace(/[\\/]+/g, '-')
-    .replace(/[^\p{L}\p{N}_-]+/gu, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return slug || 'category';
-}
-
 /** 从名称生成纯 ASCII 的 ID 片段，中文等非 ASCII 字符会被去掉。 */
 export function slugifyAscii(input: string): string {
   return input

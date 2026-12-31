@@ -2,12 +2,12 @@
 import { codeToHtml } from 'shiki';
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { getItems, META_TAGS } from '../../lib/data';
+import { getCategoryName, getItems, META_TAGS } from '../../lib/data';
 import { getResolvedTopics } from '../../lib/topics';
 import { codeTheme } from '../../lib/code-theme';
 import { osLabels } from '../../lib/labels';
 import { logoHue, logoText } from '../../lib/logo';
-import { categorySlug, tagSlug } from '../../lib/normalize';
+import { tagSlug } from '../../lib/normalize';
 import type { Item } from '../../schema';
 
 interface Props {
@@ -46,7 +46,8 @@ const monogram = logoText(item.name);
 const hue = logoHue(item.id || item.name);
 const icon = item.icon?.trim() ?? '';
 const fieldEntries = Object.entries(item.fields);
-const category = item.category.trim();
+const categorySlug = item.category.trim();
+const category = getCategoryName(categorySlug);
 
 type Command = (typeof item.commands)[number];
 const osGroups: { os: string; label: string; commands: Command[] }[] = [];
@@ -158,7 +159,7 @@ const jsonLd = JSON.stringify(
           (category || item.tags.length > 0) && (
             <div class="item-tags">
               {category && (
-                <a class="category-badge" href={`/categories/${categorySlug(category)}/`} title="分类">
+                <a class="category-badge" href={`/categories/${categorySlug}/`} title="分类">
                   {category}
                 </a>
               )}

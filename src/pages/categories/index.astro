@@ -31,9 +31,10 @@ const uncategorized = items.length - categorized;
       {categories.map((group) => (
         <a class="topic-card" href={`/categories/${group.slug}/`}>
           <div class="topic-card-head">
-            <h2>{group.category}</h2>
+            <h2>{group.name}</h2>
             <span class="topic-count">{group.items.length} 个条目</span>
           </div>
+          {group.desc && <p class="topic-desc">{group.desc}</p>}
           <div class="topic-preview">
             {group.items.slice(0, 8).map((item) => (
               <span class="topic-chip">{item.name}</span>
@@ -47,8 +48,6 @@ const uncategorized = items.length - categorized;
       ))}
     </div>
   ) : (
-    <p class="empty-hint">
-      还没有分类，先到 <a href="/admin">录入后台</a> 给条目填上「分类」吧。
-    </p>
+    <p class="empty-hint">还没有分类，先在 data/categories.json 中定义分类吧。</p>
   )}
 </Base>

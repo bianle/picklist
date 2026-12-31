@@ -2,6 +2,10 @@
 import '../styles/global.css';
 // 注意：后台不直接 import data/items.json。
 // 初始数据通过 GET /api/items 读取，避免保存后 Vite 因 JSON 变化整页刷新后台表单。
+// 分类定义来自 data/categories.json，在构建/请求后台页时渲染进下拉框。
+import { getCategories } from '../lib/data';
+
+const categories = getCategories();
 ---
 
 <!doctype html>
@@ -75,15 +79,18 @@ import '../styles/global.css';
               <input class="input" id="f-icon" autocomplete="off" placeholder="留空则使用字母 Logo" />
             </label>
             <label class="form-field form-field-wide">
-              <span>分类 <small>可选，一个条目归一个分类，可从已有分类中选择或直接输入新分类</small></span>
-              <input
-                class="input"
-                id="f-category"
-                list="category-options"
-                autocomplete="off"
-                placeholder="例如 开发工具 / 系统工具 / 效率办公"
-              />
-              <datalist id="category-options"></datalist>
+              <span>分类 <small>可选，一个条目归一个分类；分类列表在 data/categories.json 中维护</small></span>
+              <select class="input" id="f-category">
+                <option value="">未分类</option>
+                {
+                  categories.map((category) => (
+                    <option value={category.slug}>
+                      {category.name}
+                      {category.desc ? ` — ${category.desc}` : ''}
+                    </option>
+                  ))
+                }
+              </select>
             </label>
           </div>
 
@@ -121,6 +128,7 @@ import '../styles/global.css';
       </main>
     </div>
 
+    <script type="application/json" id="categories-data" set:html={JSON.stringify(categories).replace(/</g, '\\u003c')}></script>
     <script>
       import './client';
     </script>

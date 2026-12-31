@@ -9,8 +9,8 @@ import { indexLetters, sortItemsByName } from '../lib/letters';
 const items = getItems();
 const tagGroups = buildTagGroups(items);
 const categoryGroups = buildCategoryGroups(items);
-const categoryChips = categoryGroups.map(({ category, slug, items: categoryItems }) => ({
-  category,
+const categoryChips = categoryGroups.map(({ name, slug, items: categoryItems }) => ({
+  category: name,
   slug,
   count: categoryItems.length,
 }));

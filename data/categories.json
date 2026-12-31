@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "dev",
+      "name": "开发工具",
+      "desc": "写代码、版本控制、数据库、容器与 API 调试",
+      "order": 1
+    },
+    {
+      "slug": "editor",
+      "name": "编辑器与 IDE",
+      "desc": "代码编辑器与集成开发环境",
+      "order": 2
+    },
+    {
+      "slug": "cli",
+      "name": "终端与命令行",
+      "desc": "终端模拟器、Shell 与命令行效率工具",
+      "order": 3
+    },
+    {
+      "slug": "ai",
+      "name": "AI 工具",
+      "desc": "大模型客户端、本地模型与 AI 编程工具",
+      "order": 4
+    },
+    {
+      "slug": "system",
+      "name": "系统工具",
+      "desc": "系统增强、磁盘、安全与桌面效率工具",
+      "order": 5
+    },
+    {
+      "slug": "network",
+      "name": "网络与下载",
+      "desc": "浏览器、代理 VPN、下载与远程连接",
+      "order": 6
+    },
+    {
+      "slug": "office",
+      "name": "办公与协作",
+      "desc": "文档办公、即时通讯、会议与翻译",
+      "order": 7
+    },
+    {
+      "slug": "media",
+      "name": "影音与图像",
+      "desc": "播放器、音乐标签、图片与字体处理",
+      "order": 8
+    },
+    {
+      "slug": "reading",
+      "name": "学习与阅读",
+      "desc": "笔记、PDF 阅读与记忆学习工具",
+      "order": 9
+    }
+  ]
+}

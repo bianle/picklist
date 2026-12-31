@@ -1,8 +1,9 @@
 ---
 import type { Item } from '../schema';
+import { getCategoryName } from '../lib/data';
 import { letterOfName } from '../lib/letters';
 import { logoHue, logoText } from '../lib/logo';
-import { categorySlug, tagSlug } from '../lib/normalize';
+import { tagSlug } from '../lib/normalize';
 
 interface Props {
   item: Item;
@@ -46,7 +47,8 @@ const searchText = [
   .join(' ')
   .toLowerCase();
 
-const category = item.category.trim();
+const categorySlug = item.category.trim();
+const category = getCategoryName(categorySlug);
 const fieldEntries = Object.entries(item.fields);
 const monogram = logoText(item.name);
 const hue = logoHue(item.id || item.name);
@@ -109,7 +111,7 @@ const icon = item.icon?.trim() ?? '';
     (category || item.tags.length > 0) && (
       <div class="item-tags">
         {category && (
-          <a class="category-badge" href={`/categories/${categorySlug(category)}/`} title="分类">
+          <a class="category-badge" href={`/categories/${categorySlug}/`} title="分类">
             {category}
           </a>
         )}
