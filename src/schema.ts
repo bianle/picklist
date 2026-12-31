@@ -7,6 +7,7 @@ export const osSchema = z.enum(OS_VALUES);
 export const commandSchema = z.object({
   os: osSchema.default('other'),
   run: z.string().trim().min(1, '命令不能为空'),
+  pm: z.string().trim().optional(),
 });
 
 export const linkSchema = z.object({

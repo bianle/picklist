@@ -38,7 +38,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 `/admin` 只在 `astro dev` 时由 `astro.config.mjs` 注入，`astro build` 不会产出它，也不存在线上写接口；开发服务器只监听 `127.0.0.1`。
 
 - 左侧列表可筛选，点击条目编辑；“+ 新建”创建条目。
-- 表单字段：名称（必填）、ID（留空自动生成，创建后不可修改）、描述、Logo（可选）、分类（可选，下拉选择 `data/categories.json` 中的分类）、标签、命令（平台 + 命令，可多条）、链接（名称 + URL）、自定义字段（键值对）。
+- 表单字段：名称（必填）、ID（留空自动生成，创建后不可修改）、描述、Logo（可选）、分类（可选，下拉选择 `data/categories.json` 中的分类）、标签、命令（平台 + 包管理器（可选）+ 命令，可多条）、链接（名称 + URL）、自定义字段（键值对）。
 - 标签输入：回车或逗号确认；下方“已有标签”可点击添加；也支持不按回车直接保存时自动收进。
 - 标签管理（左下角折叠面板）：可对标签重命名（批量更新所有条目）或删除（只移除标签，不删条目）。
 - 保存：写入 `data/items.json`，先写临时文件再 rename，避免写坏文件；保存前由 Zod 校验。
@@ -62,7 +62,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
       "category": "dev",
       "tags": ["软件", "windows", "开发工具"],
       "commands": [
-        { "os": "windows", "run": "winget install -e --id Git.Git" },
+        { "os": "windows", "run": "winget install -e --id Git.Git", "pm": "winget" },
         { "os": "linux", "run": "sudo apt install git" }
       ],
       "links": [{ "label": "官网", "url": "https://git-scm.com" }],
@@ -74,6 +74,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 
 - `version`：固定为 `1`。
 - `os` 取值：`windows` / `linux` / `macos` / `other`。
+- `commands[].pm`：可选，包管理器（如 `winget`、`scoop`、`apt`）；留空时由 `src/lib/commands.ts` 按命令前缀自动识别，详情页据此显示包管理器标签。
 - `icon`：可选，图片 URL 或本地路径（如 `/icons/git.svg`）；留空时按名称生成暖色系字母 Logo，加载失败也会自动回退。
 - `desc`：支持简单 Markdown 链接 `[文字](https://...)`，会渲染为描述内的行内链接。
 - `category`：可选，分类的 `slug`（字符串，留空表示未分类）；一个条目只属于一个分类，必须是在 `data/categories.json` 中声明过的 slug，对应分类页为 `/categories/[slug]/`。
@@ -140,7 +141,7 @@ npm run import    # 重新执行一次性导入脚本（会覆盖 data/items.jso
 
 - **首字母索引**：条目固定按名称升序排列，右侧显示 A–Z 字母索引（中文按拼音首字母），点击可跳转到对应分组，移动端变为顶部横向索引。
 - **标签跳转**：卡片上的标签可点进对应标签页。
-- **平台 Tab**：单平台条目直接显示命令；多平台条目按平台分 Tab，支持鼠标点击和方向键切换。
+- **平台卡片**：按操作系统分卡片展示安装命令，每条命令前显示包管理器标签（`pm` 字段或按命令前缀自动识别），支持一键复制。
 - **命令高亮**：构建时用 Shiki 的 Bash 语法高亮命令，无客户端运行时开销。
 - **命令面板**：按 `Ctrl+K`（macOS 为 `⌘K`）或点击顶部“搜索”打开，可快速跳转条目、标签，或复制命令、打开链接；支持方向键选择、`Enter` 执行、`Esc` 关闭。
 - **复制**：每条命令可单独复制。

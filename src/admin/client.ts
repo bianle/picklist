@@ -3,6 +3,7 @@ import { normalizeTags } from '../lib/normalize';
 interface Command {
   os: string;
   run: string;
+  pm?: string;
 }
 
 interface LinkItem {
@@ -223,7 +224,9 @@ function osSelectHtml(selected: string): string {
 }
 
 function commandRowHtml(cmd: Command): string {
-  return `<div class="repeat-row">${osSelectHtml(cmd.os)}<input class="input grow" data-cmd-run value="${esc(
+  return `<div class="repeat-row">${osSelectHtml(cmd.os)}<input class="input pm-input" data-cmd-pm value="${esc(
+    cmd.pm ?? '',
+  )}" placeholder="包管理器" aria-label="包管理器" autocomplete="off" list="pm-options" /><input class="input grow" data-cmd-run value="${esc(
     cmd.run,
   )}" placeholder="winget install -e --id ..." aria-label="命令" autocomplete="off" /><button type="button" class="icon-btn" data-remove-row aria-label="删除命令">×</button></div>`;
 }
@@ -284,10 +287,15 @@ for (const container of [commandRows, linkRows, fieldRows]) {
 
 function collectCommands(): Command[] {
   return [...commandRows.querySelectorAll<HTMLElement>('.repeat-row')]
-    .map((row) => ({
-      os: row.querySelector<HTMLSelectElement>('[data-cmd-os]')?.value ?? 'other',
-      run: row.querySelector<HTMLInputElement>('[data-cmd-run]')?.value.trim() ?? '',
-    }))
+    .map((row) => {
+      const cmd: Command = {
+        os: row.querySelector<HTMLSelectElement>('[data-cmd-os]')?.value ?? 'other',
+        run: row.querySelector<HTMLInputElement>('[data-cmd-run]')?.value.trim() ?? '',
+      };
+      const pm = row.querySelector<HTMLInputElement>('[data-cmd-pm]')?.value.trim().toLowerCase() ?? '';
+      if (pm) cmd.pm = pm;
+      return cmd;
+    })
     .filter((cmd) => cmd.run !== '');
 }
 

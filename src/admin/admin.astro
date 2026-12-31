@@ -104,6 +104,15 @@ const categories = getCategories();
             <legend>命令</legend>
             <div class="repeat-rows" id="command-rows"></div>
             <button type="button" class="btn btn-sm" id="add-command">+ 添加命令</button>
+            <datalist id="pm-options">
+              <option value="winget"></option>
+              <option value="scoop"></option>
+              <option value="choco"></option>
+              <option value="apt"></option>
+              <option value="dnf"></option>
+              <option value="pacman"></option>
+              <option value="brew"></option>
+            </datalist>
           </fieldset>
 
           <fieldset class="form-section">
@@ -537,6 +546,11 @@ const categories = getCategories();
       .repeat-row .os-select {
         flex: none;
         width: 122px;
+      }
+
+      .repeat-row .pm-input {
+        flex: none;
+        width: 108px;
       }
 
       .repeat-row .grow {

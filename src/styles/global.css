@@ -632,51 +632,30 @@ main.container {
   color: var(--text-muted);
 }
 
-.item-commands {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.cmd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
   margin-top: 12px;
 }
 
-.cmd-tabs {
-  display: inline-flex;
-  align-self: flex-start;
-  gap: 3px;
-  padding: 3px;
+.cmd-card {
+  min-width: 0;
+  padding: 10px 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--bg-subtle);
 }
 
-.cmd-tab {
-  padding: 2px 9px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+.cmd-card-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
-.cmd-tab:hover {
-  color: var(--text);
-}
-
-.cmd-tab:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.cmd-tab.is-active {
-  background: var(--bg-elevated);
-  color: var(--accent-text);
-  box-shadow: var(--shadow-sm);
-}
-
-.cmd-panel {
+.cmd-card-body {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -692,14 +671,15 @@ main.container {
   padding: 6px 7px 6px 10px;
 }
 
-.os-badge {
+.pm-badge {
   flex: none;
   font-size: 11px;
   font-weight: 600;
-  padding: 1px 6px;
+  line-height: 1.5;
+  padding: 1px 7px;
   border-radius: 5px;
   background: var(--bg-elevated);
-  color: var(--text-muted);
+  color: var(--accent-text);
   border: 1px solid var(--border);
 }
 
@@ -1221,7 +1201,7 @@ main.container {
   color: var(--text-muted);
 }
 
-.detail-section .item-commands {
+.detail-section .cmd-cards {
   margin-top: 4px;
 }
 

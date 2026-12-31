@@ -6,6 +6,7 @@ import { getCategoryName, getItems, META_TAGS } from '../../lib/data';
 import { getResolvedTopics } from '../../lib/topics';
 import { codeTheme } from '../../lib/code-theme';
 import { osLabels } from '../../lib/labels';
+import { packageManagerLabel, resolvePackageManager } from '../../lib/commands';
 import { logoHue, logoText } from '../../lib/logo';
 import { tagSlug } from '../../lib/normalize';
 import type { Item } from '../../schema';
@@ -59,6 +60,14 @@ for (const cmd of item.commands) {
   }
   group.commands.push(cmd);
 }
+
+const commandGroups = osGroups.map((group) => ({
+  ...group,
+  commands: group.commands.map((cmd) => {
+    const pm = resolvePackageManager(cmd);
+    return { ...cmd, pm, pmLabel: packageManagerLabel(pm) };
+  }),
+}));
 
 function langForOs(os: string): string {
   if (os === 'windows' || os === 'linux' || os === 'macos') return 'bash';
@@ -178,76 +187,55 @@ const jsonLd = JSON.stringify(
       item.commands.length > 0 && (
         <section class="detail-section">
           <h2>安装 / 使用命令</h2>
-          <div class="item-commands">
-            {osGroups.length > 1 && (
-              <div class="cmd-tabs" role="tablist" aria-label={`${item.name} 的平台`}>
-                {osGroups.map((group, index) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    class:list={['cmd-tab', index === 0 && 'is-active']}
-                    id={`cmd-tab-${item.id}-${group.os}`}
-                    aria-selected={index === 0 ? 'true' : 'false'}
-                    aria-controls={`cmd-panel-${item.id}-${group.os}`}
-                    tabindex={index === 0 ? 0 : -1}
-                    data-cmd-tab={group.os}
-                  >
-                    {group.label}
-                  </button>
-                ))}
-              </div>
-            )}
-            {osGroups.map((group, index) => (
-              <div
-                class:list={['cmd-panel', `cmd-panel-${group.os}`]}
-                id={`cmd-panel-${item.id}-${group.os}`}
-                role={osGroups.length > 1 ? 'tabpanel' : undefined}
-                aria-labelledby={osGroups.length > 1 ? `cmd-tab-${item.id}-${group.os}` : undefined}
-                data-cmd-panel={group.os}
-                hidden={osGroups.length > 1 && index !== 0}
-              >
-                {group.commands.map((cmd) => (
-                  <div class="command-row">
-                    <code
-                      class="command-text"
-                      set:html={highlightedHtml.get(`${cmd.os}\u0000${cmd.run}`)}
-                    ></code>
-                    <button
-                      type="button"
-                      class="copy-btn"
-                      data-copy={cmd.run}
-                      aria-label={`复制 ${item.name} 的安装命令`}
-                      title="复制"
-                    >
-                      <svg
-                        class="copy-btn-icon copy-icon-copy"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
+          <div class="cmd-cards">
+            {commandGroups.map((group) => (
+              <section class="cmd-card" aria-label={`${group.label} 安装命令`}>
+                <h3 class="cmd-card-title">{group.label}</h3>
+                <div class="cmd-card-body">
+                  {group.commands.map((cmd) => (
+                    <div class="command-row">
+                      {cmd.pmLabel && <span class="pm-badge">{cmd.pmLabel}</span>}
+                      <code
+                        class="command-text"
+                        set:html={highlightedHtml.get(`${cmd.os}\u0000${cmd.run}`)}
+                      ></code>
+                      <button
+                        type="button"
+                        class="copy-btn"
+                        data-copy={cmd.run}
+                        aria-label={`复制 ${item.name} 的安装命令`}
+                        title="复制"
                       >
-                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-                        <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-                      </svg>
-                      <svg
-                        class="copy-btn-icon copy-icon-done"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m5 12 4 4 10-10"></path>
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
+                        <svg
+                          class="copy-btn-icon copy-icon-copy"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                          <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                        </svg>
+                        <svg
+                          class="copy-btn-icon copy-icon-done"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m5 12 4 4 10-10"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </section>
